@@ -45,10 +45,10 @@
     </div>
     <div class="hero-marco"><video class="hero-vid" src="assets/video/parado.mp4" poster="assets/img/parado-poster.png" autoplay muted loop playsinline aria-label="Elefante de GIWA"></video></div>
     <ol class="flujo" aria-label="Ejemplo de un sistema: una consulta por WhatsApp la responde un agente, queda registrada en el CRM y se mide en un tablero">
-      <li><span>WhatsApp<small>consulta</small></span></li>
-      <li><span>Agente<small>responde</small></span></li>
-      <li><span>CRM<small>registra</small></span></li>
-      <li><span>Tablero<small>mide</small></span></li>
+      <li>WhatsApp<small>consulta</small></li>
+      <li class="ia">Agente<small>responde</small></li>
+      <li>CRM<small>registra</small></li>
+      <li>Tablero<small>mide</small></li>
     </ol>
   </div>
 </section>
@@ -75,21 +75,22 @@
     <p class="lead">Cada pieza cumple una función. Juntas, sostienen tu operación.</p>
     <div class="eco">
       <div class="ele">
-        <img src="assets/img/elefante-sistema.png" alt="Elefante de circuitos de GIWA con sus partes señaladas: oreja, cabeza, ojo, trompa, cuerpo y patas" width="900" height="900" loading="lazy">
-        <button class="pin" type="button" style="left:44%;top:36%" data-p="consultoria" aria-label="Oreja: Consultoría" aria-pressed="false"></button>
-        <button class="pin ia" type="button" style="left:60%;top:30%" data-p="agentes" aria-label="Cabeza: Agentes inteligentes" aria-pressed="true"></button>
-        <button class="pin" type="button" style="left:66%;top:42%" data-p="dashboards" aria-label="Ojo: Dashboards" aria-pressed="false"></button>
-        <button class="pin" type="button" style="left:91%;top:42%" data-p="integraciones" aria-label="Trompa: Integraciones y CRM" aria-pressed="false"></button>
-        <button class="pin" type="button" style="left:24%;top:46%" data-p="automatizacion" aria-label="Cuerpo: Automatización" aria-pressed="false"></button>
-        <button class="pin" type="button" style="left:40%;top:76%" data-p="apps" aria-label="Patas: Apps a medida" aria-pressed="false"></button>
+        <video class="ele-vid" data-src="assets/video/elefante-camina.mp4" poster="assets/img/elefante-camina-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <button class="pin" type="button" style="left:44%;top:33%" data-p="consultoria" aria-label="Consultoría" aria-pressed="false"></button>
+        <button class="pin ia" type="button" style="left:31%;top:21%" data-p="agentes" aria-label="Agentes inteligentes" aria-pressed="true"></button>
+        <button class="pin" type="button" style="left:28%;top:34%" data-p="dashboards" aria-label="Dashboards" aria-pressed="false"></button>
+        <button class="pin" type="button" style="left:21%;top:52%" data-p="integraciones" aria-label="Integraciones y CRM" aria-pressed="false"></button>
+        <button class="pin" type="button" style="left:64%;top:36%" data-p="automatizacion" aria-label="Automatización" aria-pressed="false"></button>
+        <button class="pin" type="button" style="left:41%;top:80%" data-p="apps" aria-label="Apps a medida" aria-pressed="false"></button>
+        <div class="pop" id="pop" aria-live="polite" hidden></div>
       </div>
       <ul class="partes">
-        <li><button class="parte" type="button" data-p="consultoria" aria-pressed="false"><span class="donde">Oreja</span><h3>Consultoría</h3><p>Escuchamos primero. Dónde conviene IA, dónde no, y una hoja de ruta ejecutable.</p></button></li>
-        <li><button class="parte ia" type="button" data-p="agentes" aria-pressed="true"><span class="donde">Cabeza</span><h3>Agentes inteligentes</h3><p>Atienden por WhatsApp o Teams, responden y derivan. Las <span class="n">24</span> horas.</p></button></li>
-        <li><button class="parte" type="button" data-p="dashboards" aria-pressed="false"><span class="donde">Ojos</span><h3>Dashboards</h3><p>Los KPIs que importan, en tiempo real, con alertas ante desvíos.</p></button></li>
-        <li><button class="parte" type="button" data-p="integraciones" aria-pressed="false"><span class="donde">Trompa</span><h3>Integraciones y CRM</h3><p>Conectan lo que ya usás. Sin pagar funciones que no usás.</p></button></li>
-        <li><button class="parte" type="button" data-p="automatizacion" aria-pressed="false"><span class="donde">Circuitos</span><h3>Automatización</h3><p>Las tareas repetitivas pasan solas, con registro de cada paso.</p></button></li>
-        <li><button class="parte" type="button" data-p="apps" aria-pressed="false"><span class="donde">Patas</span><h3>Apps a medida</h3><p>Web y mobile para el proceso exacto de tu equipo.</p></button></li>
+        <li><button class="parte" type="button" data-p="consultoria" aria-pressed="false" aria-controls="pop"><h3>Consultoría</h3><p>Escuchamos primero. Dónde conviene IA, dónde no, y una hoja de ruta ejecutable.</p></button></li>
+        <li><button class="parte ia" type="button" data-p="agentes" aria-pressed="true" aria-controls="pop"><h3>Agentes inteligentes</h3><p>Atienden por WhatsApp o Teams, responden y derivan. Las <span class="n">24</span> horas.</p></button></li>
+        <li><button class="parte" type="button" data-p="dashboards" aria-pressed="false" aria-controls="pop"><h3>Dashboards</h3><p>Los KPIs que importan, en tiempo real, con alertas ante desvíos.</p></button></li>
+        <li><button class="parte" type="button" data-p="integraciones" aria-pressed="false" aria-controls="pop"><h3>Integraciones y CRM</h3><p>Conectan lo que ya usás. Sin pagar funciones que no usás.</p></button></li>
+        <li><button class="parte" type="button" data-p="automatizacion" aria-pressed="false" aria-controls="pop"><h3>Automatización</h3><p>Las tareas repetitivas pasan solas, con registro de cada paso.</p></button></li>
+        <li><button class="parte" type="button" data-p="apps" aria-pressed="false" aria-controls="pop"><h3>Apps a medida</h3><p>Web y mobile para el proceso exacto de tu equipo.</p></button></li>
       </ul>
     </div>
   </div>
@@ -98,29 +99,55 @@
 <!-- 4 · Criterio -->
 <section class="banda plano">
   <div class="in">
-    <p class="ey">Criterio</p>
-    <h2>No todo necesita IA. <em class="az">Todo necesita criterio.</em></h2>
-    <p class="lead">Antes de proponer, comparamos. Si un software estándar resuelve tu problema, te lo decimos.</p>
+    <div class="crit-top">
+      <div>
+        <p class="ey">Criterio</p>
+        <h2>No todo necesita IA. <em class="az">Todo necesita criterio.</em></h2>
+        <p class="lead">Antes de proponer, comparamos. Si un software estándar resuelve tu problema, te lo decimos.</p>
+      </div>
+      <div class="vivo" aria-hidden="true"><img src="assets/img/elefante-plano.jpg" alt="" width="597" height="492" loading="lazy"><i class="ojo"></i></div>
+    </div>
     <div class="vs">
       <div><h3>Conviene un software estándar si…</h3><ul><li>tu proceso es igual al de cualquier empresa del rubro;</li><li>necesitás arrancar esta semana;</li><li>no tiene que conectarse con otros sistemas.</li></ul></div>
       <div><h3>Conviene desarrollar a medida si…</h3><ul><li>tu forma de trabajar es tu ventaja;</li><li>pagás licencias por funciones que no usás;</li><li>tus datos están repartidos entre sistemas que no se hablan;</li><li>necesitás que crezca con el negocio.</li></ul></div>
     </div>
-    <p class="stack"><strong>Trabajamos con lo que ya usás</strong><span>n8n</span><span>Make</span><span>Zapier</span><span>APIs</span><span>Webhooks</span><span>WhatsApp</span><span>Teams</span><span>Power BI</span><span>Qlik Sense</span><span>AppSheet</span><span>Power Apps</span><span>Bubble</span><span>Lovable</span><span>Google Sheets</span></p>
   </div>
 </section>
+
+<!-- Herramientas: franja a todo el ancho -->
+<div class="marq" role="region" aria-label="Trabajamos con lo que ya usás">
+  <p class="marq-tit">Trabajamos con lo que ya usás</p>
+  <div class="marq-pista">
+    <ul class="marq-in"><li>n8n</li><li>Make</li><li>Zapier</li><li>APIs</li><li>Webhooks</li><li>WhatsApp</li><li>Teams</li><li>Power BI</li><li>Qlik Sense</li><li>AppSheet</li><li>Power Apps</li><li>Bubble</li><li>Lovable</li><li>Google Sheets</li></ul>
+    <ul class="marq-in" aria-hidden="true"><li>n8n</li><li>Make</li><li>Zapier</li><li>APIs</li><li>Webhooks</li><li>WhatsApp</li><li>Teams</li><li>Power BI</li><li>Qlik Sense</li><li>AppSheet</li><li>Power Apps</li><li>Bubble</li><li>Lovable</li><li>Google Sheets</li></ul>
+  </div>
+</div>
 
 <!-- 5 · Cómo trabajamos -->
 <section class="banda estructura">
   <div class="in">
-    <p class="ey">Cómo trabajamos</p>
-    <h2>Primero el proceso. <em class="az">Después la tecnología.</em></h2>
+    <div class="metodo">
+      <div>
+        <p class="ey">Cómo trabajamos</p>
+        <h2>Primero el proceso. <em class="az">Después la tecnología.</em></h2>
+        <ul class="claves">
+          <li class="c1">Entendimiento del negocio antes que el código.</li>
+          <li class="c2">Detección de oportunidades de mejora operativa.</li>
+          <li class="c3">Integración natural y fluida con tu operación actual.</li>
+        </ul>
+      </div>
+      <video class="huella" data-src="assets/video/huella.mp4" poster="assets/img/huella-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    </div>
     <ol class="proc">
       <li class="paso"><span class="k">01</span><h3>Diagnóstico</h3><span class="met">Design Thinking</span><p>Mapeamos cómo se trabaja hoy y dónde se pierde tiempo o plata.</p><span class="ent">Entregable: mapa del proceso actual</span></li>
       <li class="paso"><span class="k">02</span><h3>Arquitectura</h3><span class="met">Diseño del sistema</span><p>Definimos qué se automatiza, qué se integra y qué se construye.</p><span class="ent">Entregable: plan por etapas</span></li>
       <li class="paso"><span class="k">03</span><h3>Construcción</h3><span class="met">Agile</span><p>Entregas cortas que ya funcionan. Vos validás cada una.</p><span class="ent">Entregable: versiones en uso real</span></li>
       <li class="paso"><span class="k">04</span><h3>Evolución</h3><span class="met">Kaizen</span><p>Medimos, ajustamos y seguimos mejorando junto al negocio.</p><span class="ent">Entregable: mejoras continuas</span></li>
     </ol>
-    <p class="frase">La IA ejecuta. Las decisiones las toma un equipo que entiende tu negocio.</p>
+    <div class="equipo">
+      <video data-src="assets/video/equipo.mp4" poster="assets/img/equipo-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <p class="frase">La <em class="vi">IA</em> ejecuta. Las decisiones las toma un equipo que entiende tu negocio.</p>
+    </div>
   </div>
 </section>
 
