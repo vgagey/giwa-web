@@ -80,9 +80,12 @@ em{font-style:normal}
   var(--noche)}
 .linea-sup{border-top:1px solid var(--hair)}
 
+/* Grilla común: dos mitades iguales, mismo espacio entre columnas y después del encabezado */
+.dos-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px;margin-top:48px}
+
 /* 1 · Portada */
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,88px);overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px 48px;align-items:center}
+.hero .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;align-items:center}
 .hero::before{content:"";position:absolute;z-index:-1;right:-6%;top:-12%;width:min(720px,60%);aspect-ratio:1;background:radial-gradient(circle,rgba(58,184,255,.13),transparent 62%)}
 .hero h1{font-size:clamp(36px,5vw,62px);max-width:760px}
 .hero .lead{font-size:clamp(17px,1.4vw,19px)}
@@ -90,7 +93,7 @@ em{font-style:normal}
 .hero-vid{width:100%;height:100%;object-fit:cover}
 /* Flujo: un dato recorre los cuatro pasos; cada paso se enciende al llegar. El agente (IA) en violeta.
    Cuatro columnas iguales: los nodos quedan en 12,5 / 37,5 / 62,5 / 87,5 % y el ciclo dura 6 s. */
-.flujo{--ciclo:6s;grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 0;padding:32px 0 0;border-top:1px solid var(--hair);list-style:none;max-width:720px}
+.flujo{--ciclo:6s;grid-column:1;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 0;padding:32px 0 0;border-top:1px solid var(--hair);list-style:none;max-width:720px}
 .flujo::before{content:"";position:absolute;top:39px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,var(--linea),var(--violeta) 33%,var(--circuito) 66%,var(--linea))}
 .flujo li{position:relative;display:grid;justify-items:center;gap:2px;padding-top:26px;text-align:center;font:400 14px/1.3 var(--mono);color:var(--tx);--luz:var(--glow)}
 .flujo li.ia{--luz:var(--violeta)}
@@ -121,16 +124,20 @@ em{font-style:normal}
 .marq-in li:nth-child(3n+2)::after{background:var(--violeta)}
 @keyframes corre{to{transform:translateX(-50%)}}
 
-/* 2 · Problemas y soluciones: elefante caminando con puntos + lista de problemas, enlazados.
-   Agentes (IA) en violeta. En escritorio la solución se abre junto al punto; en celular, en la fila. */
-.eco{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px 56px;align-items:center;margin-top:48px}
-.ele{grid-column:2;grid-row:1;position:relative;width:100%}
-.ele-vid{width:100%;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 70%,transparent 100%)}
+/* 2 · Problemas cotidianos: elefante (camina hacia la derecha) y lista, misma altura.
+   Puntos en reposo en tono neutro y todo cerrado; al activarse: azul = pieza del sistema, violeta = IA.
+   El video se recorta con cover para tomar la altura de la lista; los puntos se ubican sobre el video
+   con unidades del contenedor (--x, --y en % del cuadro original espejado). Encuadre: 15 % horizontal. */
+.eco{align-items:stretch}
+.ele{position:relative;container-type:size;min-height:320px}
+.ele-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:15% 50%;transform:scaleX(-1);-webkit-mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 72% 78% at 50% 50%,#000 70%,transparent 100%)}
+.pin,.pop{left:calc(.85 * (100cqw - 177.78cqh) + var(--x) * 1.7778cqh);top:calc(var(--y) * 1cqh)}
 /* Área táctil de 44 px; el punto visible mide 22 */
-.pin{--c:var(--circuito);position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
-.pin.ia{--c:var(--violeta)}
+.pin{--c:var(--mt);position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .pin::after{content:"";position:absolute;inset:11px;border-radius:50%;border:1px solid var(--c);background:radial-gradient(circle,var(--c) 0 4px,rgba(6,7,22,.55) 5px)}
 .pin::before{content:"";position:absolute;inset:11px;border-radius:50%;border:1px solid var(--c);animation:late 2.6s ease-out infinite}
+.pin[aria-pressed="true"]{--c:var(--azul)}
+.pin.ia[aria-pressed="true"]{--c:var(--violeta)}
 .pin[aria-pressed="true"]::after{background:radial-gradient(circle,var(--tx) 0 4px,var(--c) 5px);box-shadow:0 0 16px var(--c)}
 @keyframes late{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 .pop{position:absolute;z-index:2;width:min(280px,60%);padding:16px 18px;background:rgba(5,35,66,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--hair-2);border-top:2px solid var(--azul);border-radius:6px;font-size:14.5px;line-height:1.55;transform:translate(22px,-50%)}
@@ -138,13 +145,12 @@ em{font-style:normal}
 .pop.ia{border-top-color:var(--violeta)}
 .pop h3,.sol h3{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
 .pop.ia h3,.sol.ia h3{color:#d9b8ff}
-.probs{grid-column:1;grid-row:1;list-style:none;margin:0;padding:0;border-bottom:1px solid var(--hair)}
+.probs{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--hair)}
 .prob{display:grid;gap:4px;width:100%;min-height:44px;padding:16px 0 16px 16px;border:0;border-top:1px solid var(--hair);background:none;text-align:left;font:inherit;color:var(--mt);cursor:pointer;position:relative;transition:color .2s}
 .prob::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;border-radius:2px;background:transparent;transition:background .2s}
 .prob .pq{font-size:16.5px;line-height:1.4;font-weight:500}
 .prob .sv{font-size:13.5px;color:var(--mt)}
-.prob .sv::before{content:"→ ";color:var(--azul)}
-.prob.ia .sv::before{color:var(--violeta)}
+.prob .sv::before{content:"→ "}
 .prob:hover,.prob[aria-pressed="true"]{color:var(--tx)}
 .prob[aria-pressed="true"]::before{background:var(--azul)}
 .prob.ia[aria-pressed="true"]::before{background:var(--violeta)}
@@ -154,7 +160,7 @@ em{font-style:normal}
 .js .sol{display:none}
 
 /* 3 · Por qué GIWA: tres diferenciales y la seguridad */
-.dif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;list-style:none;margin:56px 0 0;padding:0}
+.dif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 64px;list-style:none;margin:48px 0 0;padding:0}
 .dif > li{display:grid;gap:12px;align-content:start;padding-top:24px;border-top:1px solid var(--hair);font-size:16px}
 .dif h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:12px}
 .dif > li > h3{margin-bottom:0}
@@ -163,27 +169,25 @@ em{font-style:normal}
 .pasos{display:flex;flex-wrap:wrap;gap:4px 0;margin:6px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--tx)}
 .pasos li:not(:last-child)::after{content:"·";margin:0 10px;color:var(--circuito)}
 .metod{font-size:13px}
-.seg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px 32px;align-items:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--hair)}
+.seg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px 32px;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--hair)}
 .escudo{width:150px;aspect-ratio:3/2;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 70% 72% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 72% at 50% 50%,#000 55%,transparent 100%)}
 .seg p{max-width:640px;font-size:16px}
 .seg strong{color:var(--tx);font-weight:600}
 
 /* 4 · Resultados: casos publicados y, separado, el bloque de demos (violeta) */
-.resultados{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px 64px;align-items:start;margin-top:48px}
 .res{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--hair)}
-.res a{display:grid;grid-template-columns:132px minmax(0,1fr) 20px;gap:4px 16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--hair);text-decoration:none;color:var(--mt)}
+.res a{display:grid;grid-template-columns:120px minmax(0,1fr) 20px;gap:4px 16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--hair);text-decoration:none;color:var(--mt)}
 .res .rubro{font:500 11px/1.9 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.res .rubro.vi,.ey-vi{color:#d9b8ff}
 .res .tit{grid-column:2;grid-row:1;color:var(--tx);font-weight:500;font-size:16.5px;transition:color .2s}
 .res .baj{grid-column:2;font-size:14.5px}
 .res .ico{grid-column:3;grid-row:1;width:16px;height:16px;color:var(--mt);transition:transform .2s,color .2s}
 .res a:hover .tit{color:var(--azul)}
 .res a:hover .ico{color:var(--azul);transform:translateX(3px)}
+.demos .res a:hover .tit,.demos .res a:hover .ico{color:#d9b8ff}
 .resultados .btns{margin-top:28px}
-.demo-bloque{display:grid;gap:20px;padding:28px;border:1px solid rgba(168,85,247,.32);border-radius:8px;background:rgba(168,85,247,.05);font-size:15.5px}
-.demo-bloque .ey{margin-bottom:0}
-.ey-vi{color:#d9b8ff}
-.demo-bloque .btns{margin-top:4px;align-items:center;gap:16px 20px}
-.tel{width:200px;margin:0;border:1px solid var(--hair-2);border-radius:18px;padding:8px;background:#0A0E28}
+.demos .tel{margin-top:32px}
+.tel{width:200px;margin:0 0 0 136px;border:1px solid var(--hair-2);border-radius:18px;padding:8px;background:#0A0E28}
 .tel video{width:100%;aspect-ratio:452/672;object-fit:cover;border-radius:12px}
 .tel-pie{display:block;margin-top:10px;font-size:13px;text-align:center}
 
@@ -204,13 +208,11 @@ em{font-style:normal}
 .pie-redes .ico{width:20px;height:20px}
 
 @media (max-width:960px){
-  .hero .in,.eco,.resultados{grid-template-columns:minmax(0,1fr)}
+  .hero .in,.dos-col{grid-template-columns:minmax(0,1fr)}
   .flujo{grid-row:2}
   .hero-marco{max-width:200px;grid-row:3}
-  .ele,.probs{grid-column:1}
-  .probs{grid-row:2}
+  .ele{min-height:0;aspect-ratio:16/9}
   .dif{grid-template-columns:minmax(0,1fr);gap:32px}
-  .demo-bloque{max-width:520px}
   body{font-size:16px}
 }
 @media (max-width:720px){
@@ -240,7 +242,7 @@ em{font-style:normal}
   .res .tit{grid-row:2}
   .res .baj{grid-row:3}
   .res .ico{grid-column:2;grid-row:2}
-  .demo-bloque{padding:22px}
+  .tel{margin-left:0}
   .chat{height:520px}
   .pie-links a{display:inline-flex;align-items:center;min-height:44px}
   .enlace{min-height:44px;padding-bottom:0}
