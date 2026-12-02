@@ -99,6 +99,8 @@ p{margin:0 0 18px}
 .tag.vi{color:#c58bfb;background:var(--violeta-a);border-color:rgba(168,85,247,.35)}
 .valores{display:grid;gap:0}
 .dos:has(> .valores){column-gap:80px}
+/* Quiénes somos: figura humana con IA, sobre Design Thinking / Agile / Kaizen */
+.humano-ia{width:100%;max-width:280px;aspect-ratio:720/820;object-fit:cover;margin:0 auto 32px;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 45%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 50% 45%,#000 60%,transparent 100%)}
 .valor{display:flex;gap:18px;padding:22px;background:var(--card);border:1px solid var(--b-tenue);border-radius:var(--r);color:var(--celeste)}
 .valor h3{margin-bottom:4px}
 .valor p{margin:0;font-size:15.5px;color:var(--mt)}

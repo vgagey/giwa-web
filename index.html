@@ -66,23 +66,23 @@
 <section class="banda estructura" id="servicios">
   <div class="in">
     <p class="ey"><b>{</b>Problemas y soluciones<b>}</b></p>
-    <h2>¿Cuál de estos <em class="az">te suena?</em></h2>
-    <p class="lead">Elegí un problema y mirá qué parte del sistema lo resuelve.</p>
-    <div class="eco">
+    <h2>Problemas cotidianos que <em class="az">frenan tu operación.</em></h2>
+    <p class="lead">Situaciones que se repiten en empresas y equipos. Identificá la tuya y descubrí cómo resolverla.</p>
+    <div class="dos-col eco">
       <div class="ele">
         <video class="ele-vid" data-src="assets/video/elefante-camina.mp4" poster="assets/img/elefante-camina-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <button class="pin" type="button" style="left:28%;top:34%" data-p="dashboards" aria-label="Dashboards" aria-pressed="false"></button>
-        <button class="pin ia" type="button" style="left:31%;top:21%" data-p="agentes" aria-label="Agentes inteligentes" aria-pressed="true"></button>
-        <button class="pin" type="button" style="left:21%;top:52%" data-p="integraciones" aria-label="Integraciones y CRM" aria-pressed="false"></button>
-        <button class="pin" type="button" style="left:64%;top:36%" data-p="automatizacion" aria-label="Automatización" aria-pressed="false"></button>
-        <button class="pin" type="button" style="left:41%;top:80%" data-p="apps" aria-label="Apps a medida" aria-pressed="false"></button>
-        <button class="pin" type="button" style="left:44%;top:33%" data-p="consultoria" aria-label="Consultoría" aria-pressed="false"></button>
+        <button class="pin" type="button" style="--x:72;--y:34" data-p="dashboards" aria-label="Dashboards" aria-pressed="false"></button>
+        <button class="pin ia" type="button" style="--x:69;--y:21" data-p="agentes" aria-label="Agentes inteligentes" aria-pressed="false"></button>
+        <button class="pin" type="button" style="--x:79;--y:52" data-p="integraciones" aria-label="Integraciones y CRM" aria-pressed="false"></button>
+        <button class="pin" type="button" style="--x:36;--y:36" data-p="automatizacion" aria-label="Automatización" aria-pressed="false"></button>
+        <button class="pin" type="button" style="--x:59;--y:80" data-p="apps" aria-label="Apps a medida" aria-pressed="false"></button>
+        <button class="pin ia" type="button" style="--x:56;--y:33" data-p="consultoria" aria-label="Consultoría" aria-pressed="false"></button>
         <div class="pop" id="pop" aria-live="polite" hidden></div>
       </div>
       <ul class="probs">
         <li><button class="prob" type="button" data-p="dashboards" aria-pressed="false" aria-controls="pop"><span class="pq">Ningún número coincide entre áreas.</span><span class="sv">Dashboards</span></button>
           <div class="sol" data-s="dashboards"><h3>Dashboards</h3><p>Los KPIs que importan, en tiempo real, con alertas ante desvíos.</p></div></li>
-        <li><button class="prob ia" type="button" data-p="agentes" aria-pressed="true" aria-controls="pop"><span class="pq">El equipo responde las mismas consultas todo el día.</span><span class="sv">Agentes inteligentes</span></button>
+        <li><button class="prob ia" type="button" data-p="agentes" aria-pressed="false" aria-controls="pop"><span class="pq">El equipo responde las mismas consultas todo el día.</span><span class="sv">Agentes inteligentes</span></button>
           <div class="sol ia" data-s="agentes"><h3>Agentes inteligentes</h3><p>Atienden por WhatsApp o Teams, responden y derivan. Las <span class="n">24</span> horas.</p></div></li>
         <li><button class="prob" type="button" data-p="integraciones" aria-pressed="false" aria-controls="pop"><span class="pq">Los sistemas funcionan, pero no se hablan.</span><span class="sv">Integraciones y CRM</span></button>
           <div class="sol" data-s="integraciones"><h3>Integraciones y CRM</h3><p>Conectan lo que ya usás. Sin pagar funciones que no usás.</p></div></li>
@@ -90,8 +90,8 @@
           <div class="sol" data-s="automatizacion"><h3>Automatización</h3><p>Las tareas repetitivas pasan solas, con registro de cada paso.</p></div></li>
         <li><button class="prob" type="button" data-p="apps" aria-pressed="false" aria-controls="pop"><span class="pq">El proceso vive en planillas, mails y papeles.</span><span class="sv">Apps a medida</span></button>
           <div class="sol" data-s="apps"><h3>Apps a medida</h3><p>Web y mobile para el proceso exacto de tu equipo.</p></div></li>
-        <li><button class="prob" type="button" data-p="consultoria" aria-pressed="false" aria-controls="pop"><span class="pq">Querés usar IA, pero no sabés dónde conviene.</span><span class="sv">Consultoría</span></button>
-          <div class="sol" data-s="consultoria"><h3>Consultoría</h3><p>Escuchamos primero. Dónde conviene IA, dónde no, y una hoja de ruta ejecutable.</p></div></li>
+        <li><button class="prob ia" type="button" data-p="consultoria" aria-pressed="false" aria-controls="pop"><span class="pq">Querés usar IA, pero no sabés dónde conviene.</span><span class="sv">Consultoría</span></button>
+          <div class="sol ia" data-s="consultoria"><h3>Consultoría</h3><p>Escuchamos primero. Dónde conviene IA, dónde no, y una hoja de ruta ejecutable.</p></div></li>
       </ul>
     </div>
   </div>
@@ -116,14 +116,15 @@
   </div>
 </section>
 
-<!-- 4 · Resultados: casos publicados y, aparte, demos -->
+<!-- 4 · Soluciones en acción: casos de éxito y demos, en la misma grilla -->
 <section class="banda linea-sup">
   <div class="in">
-    <p class="ey">Resultados</p>
+    <p class="ey">Soluciones en acción</p>
     <h2>Lo que cambió en <em class="az">cada operación.</em></h2>
-    <div class="resultados">
+    <p class="lead">Casos implementados en operaciones reales y demos para probar con tu código de acceso.</p>
+    <div class="dos-col resultados">
       <div>
-        <p class="ey">Casos publicados</p>
+        <p class="ey">Casos de éxito</p>
         <ul class="res">
           <li><a href="quienes-somos/construccion/"><span class="rubro">Construcción</span><span class="tit">Control de gastos de obra en tiempo real</span><span class="baj">De planillas complejas a un tablero gerencial confiable, con los datos de cada obra al día.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
           <li><a href="quienes-somos/real-estate/"><span class="rubro">Real estate</span><span class="tit">Agentes que responden y califican, <span class="n">24/7</span></span><span class="baj">Del cuello de botella en el primer contacto a la atención inmediata por WhatsApp.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -133,14 +134,17 @@
         </ul>
         <div class="btns"><a class="enlace" href="quienes-somos/casos-de-exito/">Ver los <span class="n">8</span> casos <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
-      <div class="demo-bloque">
-        <p class="ey ey-vi"><b>{</b>Demos interactivas<b>}</b></p>
-        <p>Agentes, apps y tableros para probar con tu código de acceso.</p>
+      <div class="demos">
+        <p class="ey ey-vi">Demos interactivas</p>
+        <ul class="res">
+          <li><a href="demos/"><span class="rubro vi">Demo</span><span class="tit">Agentes, apps y tableros para probar</span><span class="baj">Pedí tu código de acceso y entrá al portal de demos.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="simulador/"><span class="rubro vi">Simulador</span><span class="tit">Costos de agentes</span><span class="baj">Calculá cuánto cuesta un agente según tu volumen de mensajes.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
         <figure class="tel">
           <video data-src="assets/video/agente.mp4" poster="assets/img/agente-poster.jpg" muted loop playsinline preload="none" aria-label="Demo de un agente de turnos en WhatsApp"></video>
           <figcaption class="tel-pie">Demo: agente que agenda turnos por WhatsApp.</figcaption>
         </figure>
-        <div class="btns"><a class="btn bg" href="demos/">Pedir acceso a las demos <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="enlace" href="simulador/">Simulador de costos de agentes <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="btns"><a class="enlace" href="demos/">Pedir acceso a las demos <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
     </div>
   </div>
