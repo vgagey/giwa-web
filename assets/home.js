@@ -4,7 +4,7 @@
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hayIO = 'IntersectionObserver' in window;
 
-  // Menú: al bajar se vuelve más fino y muestra «Hablemos».
+  // Menú: al bajar se vuelve más fino.
   var top = document.querySelector('.top');
   if (top) {
     var marcar = function () { top.classList.toggle('chico', scrollY > 120); };
@@ -58,28 +58,6 @@
         });
       }, { rootMargin: '0px 0px -20% 0px' });
       crits.forEach(function (c) { obsC.observe(c); });
-    }
-  }
-
-  // Metodología: la línea se llena al recorrer la sección y cada etapa se enciende al llegar.
-  var linea = document.querySelector('.linea');
-  if (linea) {
-    var pasos = linea.querySelectorAll('.paso');
-    var pintar = function (prog) {
-      linea.style.setProperty('--prog', prog.toFixed(3));
-      pasos.forEach(function (p, i) { p.classList.toggle('on', prog >= i / pasos.length + 0.02); });
-    };
-    if (quieto) {
-      pintar(1);
-    } else {
-      var medir = function () {
-        var r = linea.getBoundingClientRect();
-        var prog = (innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.35);
-        pintar(Math.max(0, Math.min(1, prog)));
-      };
-      addEventListener('scroll', medir, { passive: true });
-      addEventListener('resize', medir);
-      medir();
     }
   }
 
