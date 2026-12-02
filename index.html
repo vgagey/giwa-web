@@ -26,6 +26,7 @@
     <a href="https://script.google.com/macros/s/AKfycbxeIOlZVxVS6gSBbCpGdvgHEyFpAbI5qOc8JggbjmXZUAk15k1bq_JUIMF8pg2h7xgF/exec" target="_blank" rel="noopener">Soporte <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     <a href="portal-interno/">Portal interno</a>
   </nav>
+  <a class="btn bp nav-cta" href="#contacto">Hablemos</a>
 </header>
 <main>
 <div id="intro" class="intro" hidden>
@@ -34,21 +35,21 @@
 </div>
 <script>try{if(!sessionStorage.getItem('giwaIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('intro').hidden=false}catch(e){}</script>
 
-<!-- 1 · Portada: qué es GIWA -->
+<!-- 1 · Portada: el flujo de un sistema es la imagen protagonista -->
 <section class="banda hero">
   <div class="in">
-    <div>
-      <p class="ey marca-ia"><b>{</b>IA aplicada<b>}</b></p>
-      <h1>Convertimos tu operación en un <em class="az">sistema.</em></h1>
+    <p class="ey marca-ia"><b>{</b>IA aplicada<b>}</b></p>
+    <h1>Convertimos tu operación en un <em class="az">sistema.</em></h1>
+    <div class="hero-pie">
       <p class="lead">Desarrollamos software, automatizaciones, integraciones y agentes de IA que resuelven problemas concretos de tu empresa.</p>
       <div class="btns"><a class="btn bp" href="contacto/">Contanos qué querés resolver <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn bg" href="quienes-somos/casos-de-exito/">Ver casos reales</a></div>
     </div>
-    <div class="hero-marco"><video class="hero-vid" src="assets/video/parado.mp4" poster="assets/img/parado-poster.png" autoplay muted loop playsinline aria-label="Elefante de GIWA"></video></div>
-    <ol class="flujo" aria-label="Ejemplo de un sistema: una consulta por WhatsApp la responde un agente, queda registrada en el CRM y se mide en un tablero">
-      <li>WhatsApp<small>consulta</small></li>
-      <li class="ia">Agente<small>responde</small></li>
-      <li>CRM<small>registra</small></li>
-      <li>Tablero<small>mide</small></li>
+    <p class="flujo-tit">Ejemplo de un sistema</p>
+    <ol class="flujo">
+      <li><span class="et"><span class="n">01</span> · Comunicación</span><span class="k">WhatsApp <small>consulta</small></span><span class="burb">Hola, ¿tienen turno el jueves?</span></li>
+      <li class="ia"><span class="et"><span class="n">02</span> · Inteligencia</span><span class="k">Agente <small>responde</small></span><span class="burb">Sí, a las <span class="n">10:30</span>. ¿Lo confirmo?</span></li>
+      <li><span class="et"><span class="n">03</span> · Gestión</span><span class="k">CRM <small>registra</small></span><span class="fila"><span>Turno</span><span class="n">10:30</span></span><span class="fila"><span>Estado</span><span>confirmado</span></span></li>
+      <li><span class="et"><span class="n">04</span> · Seguimiento</span><span class="k">Tablero <small>mide</small></span><span class="barras" aria-hidden="true"><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:92%"></i></span></li>
     </ol>
   </div>
 </section>
@@ -62,102 +63,155 @@
   </div>
 </div>
 
-<!-- 2 · Problemas y soluciones: cada problema enciende su parte del sistema -->
-<section class="banda estructura" id="servicios">
+<!-- 2 · Problemas y soluciones: el elefante y la lista, enlazados -->
+<section class="banda estructura" id="problemas">
   <div class="in">
     <p class="ey"><b>{</b>Problemas y soluciones<b>}</b></p>
-    <h2>Problemas cotidianos que <em class="az">frenan tu operación.</em></h2>
+    <h2>¿Dónde se frena hoy <em class="az">tu operación?</em></h2>
     <p class="lead">Situaciones que se repiten en empresas y equipos. Identificá la tuya y descubrí cómo resolverla.</p>
     <div class="dos-col eco">
-      <div class="ele">
-        <video class="ele-vid" data-src="assets/video/elefante-camina.mp4" poster="assets/img/elefante-camina-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <button class="pin" type="button" style="--x:72;--y:34" data-p="dashboards" aria-label="Dashboards" aria-pressed="false"></button>
-        <button class="pin ia" type="button" style="--x:69;--y:21" data-p="agentes" aria-label="Agentes inteligentes" aria-pressed="false"></button>
-        <button class="pin" type="button" style="--x:79;--y:52" data-p="integraciones" aria-label="Integraciones y CRM" aria-pressed="false"></button>
-        <button class="pin" type="button" style="--x:36;--y:36" data-p="automatizacion" aria-label="Automatización" aria-pressed="false"></button>
-        <button class="pin" type="button" style="--x:59;--y:80" data-p="apps" aria-label="Apps a medida" aria-pressed="false"></button>
-        <button class="pin ia" type="button" style="--x:56;--y:33" data-p="consultoria" aria-label="Consultoría" aria-pressed="false"></button>
+      <div class="ele-card">
+        <div class="ele">
+          <video class="ele-vid" data-src="assets/video/elefante-camina.mp4" poster="assets/img/elefante-camina-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <button class="pin" type="button" style="--x:72.4;--y:34" data-p="dashboards" aria-label="Dashboards e inteligencia de negocio" aria-pressed="false"></button>
+          <button class="pin ia" type="button" style="--x:68.8;--y:21" data-p="agentes" aria-label="Agentes inteligentes e IA" aria-pressed="false"></button>
+          <button class="pin" type="button" style="--x:80.7;--y:52" data-p="integraciones" aria-label="Integraciones y CRM" aria-pressed="false"></button>
+          <button class="pin" type="button" style="--x:29.7;--y:36" data-p="automatizacion" aria-label="Automatizaciones de procesos" aria-pressed="false"></button>
+          <button class="pin" type="button" style="--x:57;--y:80" data-p="software" aria-label="Software y aplicaciones a medida" aria-pressed="false"></button>
+          <button class="pin" type="button" style="--x:53.4;--y:33" data-p="consultoria" aria-label="Consultoría y arquitectura tecnológica" aria-pressed="false"></button>
+        </div>
         <div class="pop" id="pop" aria-live="polite" hidden></div>
       </div>
       <ul class="probs">
-        <li><button class="prob" type="button" data-p="dashboards" aria-pressed="false" aria-controls="pop"><span class="pq">Ningún número coincide entre áreas.</span><span class="sv">Dashboards</span></button>
-          <div class="sol" data-s="dashboards"><h3>Dashboards</h3><p>Los KPIs que importan, en tiempo real, con alertas ante desvíos.</p></div></li>
-        <li><button class="prob ia" type="button" data-p="agentes" aria-pressed="false" aria-controls="pop"><span class="pq">El equipo responde las mismas consultas todo el día.</span><span class="sv">Agentes inteligentes</span></button>
-          <div class="sol ia" data-s="agentes"><h3>Agentes inteligentes</h3><p>Atienden por WhatsApp o Teams, responden y derivan. Las <span class="n">24</span> horas.</p></div></li>
+        <li><button class="prob" type="button" data-p="dashboards" aria-pressed="false" aria-controls="pop"><span class="pq">Ningún número coincide entre áreas.</span><span class="sv">Dashboards e inteligencia de negocio</span></button>
+          <div class="sol" data-s="dashboards"><h3>Dashboards e inteligencia de negocio</h3><p>Los KPIs que importan, en tiempo real, con alertas ante desvíos.</p><a class="enlace" href="#s-dashboards">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
+        <li><button class="prob ia" type="button" data-p="agentes" aria-pressed="false" aria-controls="pop"><span class="pq">El equipo responde las mismas consultas todo el día.</span><span class="sv">Agentes inteligentes e IA</span></button>
+          <div class="sol ia" data-s="agentes"><h3>Agentes inteligentes e IA</h3><p>Atienden por WhatsApp o Teams, responden y derivan. Las <span class="n">24</span> horas.</p><a class="enlace" href="#s-agentes">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
         <li><button class="prob" type="button" data-p="integraciones" aria-pressed="false" aria-controls="pop"><span class="pq">Los sistemas funcionan, pero no se hablan.</span><span class="sv">Integraciones y CRM</span></button>
-          <div class="sol" data-s="integraciones"><h3>Integraciones y CRM</h3><p>Conectan lo que ya usás. Sin pagar funciones que no usás.</p></div></li>
-        <li><button class="prob" type="button" data-p="automatizacion" aria-pressed="false" aria-controls="pop"><span class="pq">Las tareas repetitivas se comen el día.</span><span class="sv">Automatización</span></button>
-          <div class="sol" data-s="automatizacion"><h3>Automatización</h3><p>Las tareas repetitivas pasan solas, con registro de cada paso.</p></div></li>
-        <li><button class="prob" type="button" data-p="apps" aria-pressed="false" aria-controls="pop"><span class="pq">El proceso vive en planillas, mails y papeles.</span><span class="sv">Apps a medida</span></button>
-          <div class="sol" data-s="apps"><h3>Apps a medida</h3><p>Web y mobile para el proceso exacto de tu equipo.</p></div></li>
-        <li><button class="prob ia" type="button" data-p="consultoria" aria-pressed="false" aria-controls="pop"><span class="pq">Querés usar IA, pero no sabés dónde conviene.</span><span class="sv">Consultoría</span></button>
-          <div class="sol ia" data-s="consultoria"><h3>Consultoría</h3><p>Escuchamos primero. Dónde conviene IA, dónde no, y una hoja de ruta ejecutable.</p></div></li>
+          <div class="sol" data-s="integraciones"><h3>Integraciones y CRM</h3><p>Conectan lo que ya usás. Sin pagar funciones que no usás.</p><a class="enlace" href="#s-integraciones">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
+        <li><button class="prob" type="button" data-p="automatizacion" aria-pressed="false" aria-controls="pop"><span class="pq">Las tareas repetitivas se comen el día.</span><span class="sv">Automatizaciones de procesos</span></button>
+          <div class="sol" data-s="automatizacion"><h3>Automatizaciones de procesos</h3><p>Las tareas repetitivas pasan solas, con registro de cada paso.</p><a class="enlace" href="#s-automatizacion">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
+        <li><button class="prob" type="button" data-p="software" aria-pressed="false" aria-controls="pop"><span class="pq">El proceso vive en planillas, mails y papeles.</span><span class="sv">Software y aplicaciones a medida</span></button>
+          <div class="sol" data-s="software"><h3>Software y aplicaciones a medida</h3><p>Web y mobile para el proceso exacto de tu equipo.</p><a class="enlace" href="#s-software">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
+        <li><button class="prob" type="button" data-p="consultoria" aria-pressed="false" aria-controls="pop"><span class="pq">Querés usar IA, pero no sabés dónde conviene.</span><span class="sv">Consultoría y arquitectura tecnológica</span></button>
+          <div class="sol" data-s="consultoria"><h3>Consultoría y arquitectura tecnológica</h3><p>Escuchamos primero. Dónde conviene IA, dónde no, y una hoja de ruta ejecutable.</p><a class="enlace" href="#s-consultoria">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- 3 · Por qué GIWA -->
-<section class="banda plano">
+<!-- 3 · Servicios: las seis capacidades, con igual jerarquía -->
+<section class="banda" id="servicios">
   <div class="in">
-    <p class="ey">Por qué GIWA</p>
-    <h2>No todo necesita IA. <em class="az">Todo necesita criterio.</em></h2>
-    <ul class="dif">
-      <li><h3>Criterio tecnológico</h3><p>Elegimos la herramienta por el problema, no por la moda. Si un software estándar alcanza, te lo decimos. A medida conviene cuando tu forma de trabajar es tu ventaja.</p></li>
-      <li class="con-huella"><div><h3>Comprensión del negocio</h3><p>Primero mapeamos cómo trabaja tu equipo y dónde se pierde tiempo o plata. Después diseñamos la solución.</p></div><video class="huella" data-src="assets/video/huella.mp4" poster="assets/img/huella-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></li>
-      <li><h3>Capacidad de implementación</h3><p>Diseñamos, desarrollamos, integramos y acompañamos. Entregas cortas que ya funcionan y mejora continua después.</p>
-        <ol class="pasos" aria-label="Etapas de trabajo"><li>Diagnóstico</li><li>Arquitectura</li><li>Construcción</li><li>Evolución</li></ol>
-        <p class="metod">Design Thinking · Agile · Kaizen</p></li>
+    <p class="ey">Servicios</p>
+    <h2>Lo que <em class="az">construimos.</em></h2>
+    <ul class="serv">
+      <li id="s-software"><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M9 21h6M12 17v4"/></svg><h3>Software y aplicaciones a medida</h3><p>Web y mobile para el proceso exacto de tu equipo.</p></li>
+      <li id="s-automatizacion"><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/></svg><h3>Automatizaciones de procesos</h3><p>Las tareas repetitivas pasan solas, con registro de cada paso.</p></li>
+      <li id="s-agentes" class="ia"><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M10 16h4"/></svg><h3>Agentes inteligentes e IA</h3><p>Atienden por WhatsApp o Teams, responden y derivan. Las <span class="n">24</span> horas.</p></li>
+      <li id="s-integraciones"><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg><h3>Integraciones y CRM</h3><p>Conectan lo que ya usás. Sin pagar funciones que no usás.</p></li>
+      <li id="s-dashboards"><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg><h3>Dashboards e inteligencia de negocio</h3><p>Los KPIs que importan, en tiempo real, con alertas ante desvíos.</p></li>
+      <li id="s-consultoria"><svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><h3>Consultoría y arquitectura tecnológica</h3><p>Escuchamos primero. Dónde conviene IA, dónde no, y una hoja de ruta ejecutable.</p></li>
     </ul>
-    <div class="seg">
-      <video class="escudo" data-src="assets/video/escudo.mp4" poster="assets/img/escudo-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <p><strong>Seguridad desde el diseño.</strong> Permisos por rol, registro de cada acción y datos que nunca entrenan modelos de IA externos.</p>
+  </div>
+</section>
+
+<!-- 4 · Por qué GIWA: la huella se ilumina con cada criterio -->
+<section class="banda plano">
+  <div class="in porque">
+    <div class="porque-tit">
+      <p class="ey">Por qué GIWA</p>
+      <h2>No todo necesita IA. <em class="az">Todo necesita criterio.</em></h2>
+    </div>
+    <video class="huella" data-src="assets/video/huella.mp4" poster="assets/img/huella-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="crit c1"><h3>Criterio tecnológico</h3><p>Elegimos la herramienta por el problema, no por la moda. Si un software estándar alcanza, te lo decimos. A medida conviene cuando tu forma de trabajar es tu ventaja.</p></div>
+    <div class="crit c2"><h3>Comprensión del negocio</h3><p>Primero mapeamos cómo trabaja tu equipo y dónde se pierde tiempo o plata. Después diseñamos la solución.</p></div>
+    <div class="crit c3"><h3>Capacidad de implementación</h3><p>Diseñamos, desarrollamos, integramos y acompañamos. Entregas cortas que ya funcionan y mejora continua después.</p></div>
+  </div>
+</section>
+
+<!-- 5 · Metodología: línea de tiempo que se ilumina al recorrerla -->
+<section class="banda estructura" id="metodo">
+  <div class="in">
+    <p class="ey">Metodología</p>
+    <h2>Primero el proceso. <em class="az">Después la tecnología.</em></h2>
+    <ol class="linea">
+      <li class="paso"><span class="k">01</span><h3>Diagnóstico</h3><span class="met">Design Thinking</span><p>Mapeamos cómo se trabaja hoy y dónde se pierde tiempo o plata.</p></li>
+      <li class="paso"><span class="k">02</span><h3>Arquitectura</h3><span class="met">Diseño del sistema</span><p>Definimos qué se automatiza, qué se integra y qué se construye.</p></li>
+      <li class="paso"><span class="k">03</span><h3>Construcción</h3><span class="met">Agile</span><p>Entregas cortas que ya funcionan. Vos validás cada una.</p></li>
+      <li class="paso"><span class="k">04</span><h3>Evolución</h3><span class="met">Kaizen</span><p>Medimos, ajustamos y seguimos mejorando junto al negocio.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6 · Seguridad y privacidad -->
+<section class="banda seguridad" id="seguridad">
+  <div class="in seg">
+    <video class="escudo" data-src="assets/video/escudo.mp4" poster="assets/img/escudo-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div>
+      <p class="ey">Seguridad y privacidad</p>
+      <h2>Tu información, <em class="az">bajo tus reglas.</em></h2>
+      <ul class="seg-lista">
+        <li><h3>Permisos por rol</h3><p>Cada persona ve y opera sólo lo que le corresponde.</p></li>
+        <li><h3>Registro de cada acción</h3><p>Queda registro de cada acción y cada cambio.</p></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- 4 · Soluciones en acción: casos de éxito y demos, en la misma grilla -->
-<section class="banda linea-sup">
+<!-- 7 · Soluciones en acción: casos reales y demos, separados en la misma grilla -->
+<section class="banda" id="soluciones">
   <div class="in">
-    <p class="ey">Soluciones en acción</p>
-    <h2>Lo que cambió en <em class="az">cada operación.</em></h2>
+    <p class="ey">Casos y demos</p>
+    <h2>Soluciones <em class="az">en acción.</em></h2>
     <p class="lead">Casos implementados en operaciones reales y demos para probar con tu código de acceso.</p>
-    <div class="dos-col resultados">
+    <div class="resultados">
       <div>
-        <p class="ey">Casos de éxito</p>
+        <p class="sub-tit">Casos de éxito · operaciones reales</p>
         <ul class="res">
-          <li><a href="quienes-somos/construccion/"><span class="rubro">Construcción</span><span class="tit">Control de gastos de obra en tiempo real</span><span class="baj">De planillas complejas a un tablero gerencial confiable, con los datos de cada obra al día.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="quienes-somos/real-estate/"><span class="rubro">Real estate</span><span class="tit">Agentes que responden y califican, <span class="n">24/7</span></span><span class="baj">Del cuello de botella en el primer contacto a la atención inmediata por WhatsApp.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="quienes-somos/soporte-it/"><span class="rubro">Soporte IT</span><span class="tit">Soporte IT con un agente de Nivel <span class="n">1</span></span><span class="baj">La IA absorbe lo repetitivo y el equipo técnico vuelve a lo estratégico.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="quienes-somos/cobranzas/"><span class="rubro">Cobranzas</span><span class="tit">Transformación analítica en recupero crediticio</span><span class="baj">Tecnología avanzada para el control unificado del negocio.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="quienes-somos/finanzas/"><span class="rubro">Finanzas</span><span class="tit">Control financiero y ERP centralizado</span><span class="baj">Operaciones financieras complejas unificadas en una sola fuente de verdad.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="quienes-somos/construccion/"><img src="assets/img/casos/construccion-1.jpg" alt="" width="1079" height="1350" loading="lazy"><span class="rubro">Construcción</span><span class="tit">Control de gastos de obra en tiempo real</span><span class="baj">De planillas complejas a un tablero gerencial confiable, con los datos de cada obra al día.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="quienes-somos/real-estate/"><img src="assets/img/casos/real-estate-1.jpg" alt="" width="1079" height="1350" loading="lazy"><span class="rubro">Real estate</span><span class="tit">Agentes que responden y califican, <span class="n">24/7</span></span><span class="baj">Del cuello de botella en el primer contacto a la atención inmediata por WhatsApp.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="quienes-somos/soporte-it/"><img src="assets/img/casos/soporte-it-1.jpg" alt="" width="1079" height="1350" loading="lazy"><span class="rubro">Soporte IT</span><span class="tit">Soporte IT con un agente de Nivel <span class="n">1</span></span><span class="baj">La IA absorbe lo repetitivo y el equipo técnico vuelve a lo estratégico.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="quienes-somos/cobranzas/"><img src="assets/img/casos/cobranzas-1.jpg" alt="" width="1079" height="1350" loading="lazy"><span class="rubro">Cobranzas</span><span class="tit">Transformación analítica en recupero crediticio</span><span class="baj">Tecnología avanzada para el control unificado del negocio.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="quienes-somos/finanzas/"><img src="assets/img/casos/finanzas-1.jpg" alt="" width="1079" height="1350" loading="lazy"><span class="rubro">Finanzas</span><span class="tit">Control financiero y ERP centralizado</span><span class="baj">Operaciones financieras complejas unificadas en una sola fuente de verdad.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         </ul>
         <div class="btns"><a class="enlace" href="quienes-somos/casos-de-exito/">Ver los <span class="n">8</span> casos <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
-      <div class="demos">
-        <p class="ey ey-vi">Demos interactivas</p>
-        <ul class="res">
-          <li><a href="demos/"><span class="rubro vi">Demo</span><span class="tit">Agentes, apps y tableros para probar</span><span class="baj">Pedí tu código de acceso y entrá al portal de demos.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="simulador/"><span class="rubro vi">Simulador</span><span class="tit">Costos de agentes</span><span class="baj">Calculá cuánto cuesta un agente según tu volumen de mensajes.</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        </ul>
+      <div class="demo-card">
         <figure class="tel">
           <video data-src="assets/video/agente.mp4" poster="assets/img/agente-poster.jpg" muted loop playsinline preload="none" aria-label="Demo de un agente de turnos en WhatsApp"></video>
           <figcaption class="tel-pie">Demo: agente que agenda turnos por WhatsApp.</figcaption>
         </figure>
-        <div class="btns"><a class="enlace" href="demos/">Pedir acceso a las demos <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="demo-txt">
+          <p class="sub-tit vi">Demos · para probar</p>
+          <p>Agentes, apps y tableros para probar con tu código de acceso.</p>
+          <a class="btn bg" href="demos/">Pedir acceso a las demos <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="enlace" href="simulador/">Simulador de costos de agentes <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5 · Hablemos -->
-<section class="banda estructura" id="contacto">
+<!-- 8 · Confianza y contacto -->
+<section class="banda cierre" id="contacto">
+  <div class="clientes" role="region" aria-label="Empresas que confiaron en GIWA">
+    <p class="marq-tit">Empresas que confiaron en GIWA</p>
+    <div class="cli-pista">
+      <ul class="cli-in"><li><img src="assets/img/clientes/redsom.png" alt="RedSom" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/prune.png" alt="Prüne" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/cuba.png" alt="CUBA" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/jamcity.png" alt="Jam City" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/mava.png" alt="MAVA Brokers" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/pena.png" alt="PENA Servicios de cobranzas" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/prodigy.png" alt="Prodigy Diabetes Care" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/tierra.png" alt="Tierra Marketing" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/urba.png" alt="URBA" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/ucrop.png" alt="ucrop.it" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/grunwaldt.png" alt="Grünwaldt Negocios Inmobiliarios" width="400" height="160" loading="lazy"></li></ul>
+      <ul class="cli-in" aria-hidden="true"><li><img src="assets/img/clientes/redsom.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/prune.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/cuba.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/jamcity.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/mava.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/pena.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/prodigy.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/tierra.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/urba.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/ucrop.png" alt="" width="400" height="160" loading="lazy"></li><li><img src="assets/img/clientes/grunwaldt.png" alt="" width="400" height="160" loading="lazy"></li></ul>
+    </div>
+  </div>
   <div class="in contacto">
-    <p class="ey">Contacto</p>
-    <h2>Contanos qué querés <em class="az">resolver.</em></h2>
-    <p class="lead">Escribile a nuestro agente: es el mismo tipo de agente que construimos para nuestros clientes.</p>
-    <div class="btns"><a class="btn bp" id="abrirChat" href="contacto/" aria-controls="chatCaja" aria-expanded="false">Hablar con el agente <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn bg" href="contacto/">Ir a contacto</a></div>
-    <div class="chat-caja" id="chatCaja" data-src="https://script.google.com/macros/s/AKfycbxVI1hXi3opKFlpYPGbV7AqX45mo7vFtJMziZ6MiEj0vZ0IYBC9YndwXR57qGd9M5ez/exec?embed=1" hidden></div>
+    <div>
+      <p class="ey">Contacto</p>
+      <h2>Contanos qué querés <em class="az">resolver.</em></h2>
+      <p class="lead">Escribile a nuestro agente: es el mismo tipo de agente que construimos para nuestros clientes.</p>
+      <div class="btns"><a class="btn bp" id="abrirChat" href="contacto/" aria-controls="chatCaja" aria-expanded="false">Hablar con el agente <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn bg" href="contacto/">Ir a contacto</a></div>
+    </div>
+    <div class="chat-caja" id="chatCaja" data-src="https://script.google.com/macros/s/AKfycbxVI1hXi3opKFlpYPGbV7AqX45mo7vFtJMziZ6MiEj0vZ0IYBC9YndwXR57qGd9M5ez/exec?embed=1">
+      <button class="chat-reposo" type="button" aria-label="Abrir el chat con el agente"><span class="burb">Contanos qué querés resolver.</span><span class="campo">Escribí tu mensaje…</span></button>
+    </div>
   </div>
 </section>
 </main>
