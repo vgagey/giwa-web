@@ -12,10 +12,8 @@
     marcar();
   }
 
-  // Problemas y soluciones: cada problema (al pasar el cursor o tocarlo) y cada punto del elefante abren
-  // su solución. Todo arranca cerrado; tocar de nuevo lo abierto lo cierra. En celular, la solución se abre
-  // dentro de la fila del problema.
-  var pop = document.getElementById('pop');
+  // Problemas y soluciones: cada punto del elefante muestra una palabra; tocarlo, o tocar un problema de la
+  // lista, abre su solución dentro de la lista. Todo arranca cerrado; tocar de nuevo lo abierto lo cierra.
   var piezas = document.querySelectorAll('.eco [data-p]');
   var abierto = null;
   function mostrar(p) {
@@ -23,22 +21,16 @@
     piezas.forEach(function (el) {
       el.setAttribute('aria-pressed', String(el.getAttribute('data-p') === p));
     });
-    if (!pop) return;
-    if (!p) { pop.hidden = true; return; }
-    var sol = document.querySelector('.sol[data-s="' + p + '"]');
-    if (!sol) return;
-    pop.innerHTML = sol.innerHTML;
-    pop.classList.toggle('ia', sol.classList.contains('ia'));
-    pop.hidden = false;
-    pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
   }
-  var conCursor = matchMedia('(hover: hover)').matches;
   piezas.forEach(function (el) {
     var p = el.getAttribute('data-p');
-    el.addEventListener('click', function () { mostrar(abierto === p ? null : p); });
-    if (conCursor && el.classList.contains('prob')) {
-      el.addEventListener('mouseenter', function () { if (abierto !== p) mostrar(p); });
-    }
+    el.addEventListener('click', function () {
+      mostrar(abierto === p ? null : p);
+      if (abierto && el.classList.contains('pin')) {
+        var fila = document.querySelector('.prob[data-p="' + p + '"]');
+        if (fila) fila.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    });
   });
 
   // Por qué GIWA: la huella se ilumina un tramo por cada criterio que entra en pantalla.
