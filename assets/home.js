@@ -2,17 +2,18 @@
 (function () {
   document.documentElement.classList.add('js');
 
-  // «Qué construimos»: cada punto del elefante (y cada nombre de la fila) abre la ventana de su servicio.
+  // «Problemas y soluciones»: cada problema (y cada punto del elefante) enciende su parte del sistema.
+  // En escritorio la solución se abre en la ventana junto al punto; en celular, dentro de la fila del problema.
   var pop = document.getElementById('pop');
   var piezas = document.querySelectorAll('.eco [data-p]');
   function abrir(p) {
     var pin = document.querySelector('.pin[data-p="' + p + '"]');
-    var parte = document.querySelector('.parte[data-p="' + p + '"]');
-    if (!pin || !parte || !pop) return;
+    var sol = document.querySelector('.sol[data-s="' + p + '"]');
+    if (!pin || !sol || !pop) return;
     piezas.forEach(function (el) {
       el.setAttribute('aria-pressed', String(el.getAttribute('data-p') === p));
     });
-    pop.innerHTML = parte.innerHTML;
+    pop.innerHTML = sol.innerHTML;
     pop.style.left = pin.style.left;
     pop.style.top = pin.style.top;
     pop.classList.toggle('izq', parseFloat(pin.style.left) > 55);
@@ -24,19 +25,22 @@
   });
   if (piezas.length) abrir('agentes');
 
-  // «Cómo trabajamos»: las tres claves se encienden al llegar a ellas.
-  var claves = document.querySelector('.claves');
-  if (claves) {
-    var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (quieto || !('IntersectionObserver' in window)) {
-      claves.classList.add('on');
-    } else {
-      var obs = new IntersectionObserver(function (e) {
-        if (!e[0].isIntersecting) return;
-        claves.classList.add('on');
-        obs.disconnect();
-      }, { rootMargin: '0px 0px -12% 0px' });
-      obs.observe(claves);
-    }
+  // «Hablemos»: el chat se carga recién al tocar «Hablar con el agente». Sin JS, el botón lleva a Contacto.
+  var boton = document.getElementById('abrirChat');
+  var caja = document.getElementById('chatCaja');
+  if (boton && caja) {
+    boton.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!caja.firstChild) {
+        var f = document.createElement('iframe');
+        f.className = 'chat';
+        f.src = caja.getAttribute('data-src');
+        f.title = 'Chat con el agente de GIWA';
+        caja.appendChild(f);
+      }
+      caja.hidden = !caja.hidden;
+      boton.setAttribute('aria-expanded', String(!caja.hidden));
+      if (!caja.hidden) caja.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
   }
 })();
