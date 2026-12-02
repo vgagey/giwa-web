@@ -1,0 +1,20 @@
+/* Servicios: sólo la metodología (línea de tiempo que se llena al recorrerla; --prog lo calcula servicios.js) */
+.linea{--prog:1;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;margin:48px 0 0;padding:0;list-style:none}
+.linea::before,.linea::after{content:"";position:absolute;left:0;top:8px;height:2px;border-radius:2px}
+.linea::before{right:0;background:var(--b-tenue)}
+.linea::after{width:calc(var(--prog) * 100%);background:linear-gradient(90deg,var(--azul),#84D2FF);box-shadow:0 0 10px rgba(132,210,255,.5);transition:width .2s linear}
+.paso{position:relative;display:grid;gap:8px;align-content:start;padding-top:36px}
+.paso::before{content:"";position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;border:1px solid #84D2FF;background:var(--bg);transition:background .4s,box-shadow .4s}
+.paso.on::before{background:var(--azul);box-shadow:0 0 14px var(--azul)}
+.paso .k{font:400 14px var(--mono);color:#84D2FF}
+.paso h3{margin:0;font-size:20px}
+.paso .met{font-size:13px;color:var(--mt)}
+.paso p{margin:0;font-size:15.5px}
+@media (max-width:720px){
+  .linea{grid-template-columns:minmax(0,1fr);gap:28px;padding-left:34px}
+  .linea::before,.linea::after{left:8px;top:0;width:2px;height:100%}
+  .linea::after{height:calc(var(--prog) * 100%);width:2px}
+  .paso{padding-top:0}
+  .paso::before{left:-34px;top:2px}
+}
+@media (prefers-reduced-motion:reduce){.linea::after,.paso::before{transition:none}}
