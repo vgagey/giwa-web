@@ -11,7 +11,8 @@ descripcion: "Caso de éxito en construcción: De planillas complejas a un table
 <body>
 {% include menu.html %}
 <main>
-<section class="sec-w lectura">
+<div class="sec-w caso-pag">
+<section class="lectura">
   <p><a href="../casos-de-exito/">← Volver a casos de éxito</a></p>
   <p class="sec">Construcción</p>
   <h1>Control de gastos de obra en tiempo real</h1>
@@ -23,7 +24,11 @@ descripcion: "Caso de éxito en construcción: De planillas complejas a un table
   <h2>El resultado</h2>
   <ul><li>Eliminación de errores en los datos de obra.</li><li>Gestión de datos en tiempo real para decidir.</li></ul>
 </section>
-<section class="sec-w galeria"><img src="../../assets/img/casos/construccion-1.jpg" alt="Control de gastos de obra en tiempo real, slide 1" width="1079" height="1350" loading="lazy"><img src="../../assets/img/casos/construccion-2.jpg" alt="Control de gastos de obra en tiempo real, slide 2" width="1079" height="1350" loading="lazy"><img src="../../assets/img/casos/construccion-3.jpg" alt="Control de gastos de obra en tiempo real, slide 3" width="1079" height="1350" loading="lazy"><img src="../../assets/img/casos/construccion-4.jpg" alt="Control de gastos de obra en tiempo real, slide 4" width="1079" height="1350" loading="lazy"><img src="../../assets/img/casos/construccion-5.jpg" alt="Control de gastos de obra en tiempo real, slide 5" width="1079" height="1350" loading="lazy"></section>
+<section class="carrusel" aria-label="Slides del caso">
+  <div class="car-pista" tabindex="0"><img src="../../assets/img/casos/construccion-1.jpg" alt="Control de gastos de obra en tiempo real, slide 1" width="1079" height="1350" loading="lazy"><img src="../../assets/img/casos/construccion-2.jpg" alt="Control de gastos de obra en tiempo real, slide 2" width="1079" height="1350" loading="lazy"><img src="../../assets/img/casos/construccion-3.jpg" alt="Control de gastos de obra en tiempo real, slide 3" width="1079" height="1350" loading="lazy"><img src="../../assets/img/casos/construccion-4.jpg" alt="Control de gastos de obra en tiempo real, slide 4" width="1079" height="1350" loading="lazy"><img src="../../assets/img/casos/construccion-5.jpg" alt="Control de gastos de obra en tiempo real, slide 5" width="1079" height="1350" loading="lazy"></div>
+  <div class="car-ctl"><button class="btn-ico car-ant" type="button" aria-label="Slide anterior"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="car-n"><span class="n car-i">1</span> / <span class="n">5</span></span><button class="btn-ico car-sig" type="button" aria-label="Slide siguiente"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+</div>
 </main>
 {% include pie.html %}
 

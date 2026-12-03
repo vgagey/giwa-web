@@ -18,3 +18,103 @@
   .paso::before{left:-34px;top:2px}
 }
 @media (prefers-reduced-motion:reduce){.linea::after,.paso::before{transition:none}}
+
+/* El humano, centrado respecto del texto de la izquierda */
+.sec-w.dos:has(> .valores){align-items:center}
+.valores .humano-ia{margin-bottom:0}
+
+/* ¿Qué construimos para vos?: una escena por servicio que muestra cómo funciona.
+   Base = estado final (se ve igual con movimiento reducido). Se anima sólo en pantalla (.vista, servicios.js). */
+.escena{position:relative;margin:0 0 22px}
+.escena svg,.escena video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--b-tenue);border-radius:var(--r);background:radial-gradient(ellipse at 50% 40%,rgba(0,144,255,.08),transparent 70%),rgba(5,35,66,.18)}
+.escena figcaption{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--tx);text-shadow:0 1px 8px #060716}
+.escena text{font:500 11px Montserrat,sans-serif;fill:var(--mt)}
+.escena .chico{font-size:10px}
+.escena .marco,.escena .eje{fill:none;stroke:rgba(132,210,255,.32);stroke-width:1}
+.escena .sep{stroke:rgba(132,210,255,.2)}
+.escena .campo{fill:rgba(132,210,255,.1)}
+.escena .boton{fill:rgba(0,144,255,.35)}
+.escena .carga{fill:var(--azul);transform-box:fill-box;transform-origin:left}
+.escena .nueva{fill:rgba(0,144,255,.45)}
+.escena .via{fill:none;stroke:rgba(132,210,255,.18);stroke-width:1.2}
+.escena .flujo{fill:none;stroke:#84D2FF;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:10 100;stroke-dashoffset:10;opacity:0}
+.escena .nucleo{fill:rgba(0,144,255,.12);stroke:var(--celeste);stroke-width:1.2}
+.escena .area{fill:#84D2FF}
+.escena .barra{fill:var(--azul);transform-box:fill-box;transform-origin:bottom}
+.escena .bloque{fill:rgba(0,144,255,.3);stroke:var(--celeste);stroke-width:.8;transform-box:fill-box;transform-origin:center}
+.escena .nodo{fill:var(--azul);stroke:#84D2FF}
+.escena .linea-g{fill:none;stroke:#84D2FF;stroke-width:2;stroke-linecap:round;stroke-dasharray:100}
+.escena .etapa{font-size:11px}
+/* Agentes: violeta (IA) */
+.e-agente .usr{fill:rgba(132,210,255,.1)}
+.e-agente .bot{fill:rgba(168,85,247,.2);stroke:rgba(168,85,247,.55)}
+.e-agente .m text{fill:var(--tx)}
+.e-agente .esc circle{fill:var(--violeta)}
+.e-agente .esc{opacity:0}
+.e-agente .persona circle,.e-agente .persona path{fill:none;stroke:#84D2FF;stroke-width:1.5}
+.e-agente .persona text{fill:var(--mt)}
+
+@media (prefers-reduced-motion:no-preference){
+  .escena:not(.vista) *{animation-play-state:paused}
+  .escena .t1{animation-delay:2s} .escena .t2{animation-delay:4s} .escena .t3{animation-delay:6s}
+  .e-integ .t1{animation-delay:.15s} .e-integ .t2{animation-delay:.3s}
+
+  /* 01 Software: se carga un dato en campo, viaja y aparece en la plataforma */
+  .e-soft .carga{animation:s-carga 6s infinite}
+  .e-soft .flujo{animation:s-viaje 6s linear infinite}
+  .e-soft .nueva{animation:s-nueva 6s infinite}
+  @keyframes s-carga{0%,8%{transform:scaleX(0)}30%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+  @keyframes s-viaje{0%,32%{stroke-dashoffset:10;opacity:0}33%{opacity:1}52%{stroke-dashoffset:-100;opacity:1}53%,100%{opacity:0}}
+  @keyframes s-nueva{0%,52%{opacity:0}60%{opacity:1;fill:rgba(0,144,255,.9)}75%,92%{opacity:1}100%{opacity:0}}
+
+  /* 02 Automatizaciones: cada entrada pasa por el orquestador y dispara su acción */
+  .e-auto text.t0,.e-auto text.t1,.e-auto text.t2,.e-auto text.t3{animation:a-ent 8s infinite}
+  .e-auto .in{animation:a-in 8s linear infinite}
+  .e-auto .out{animation:a-out 8s linear infinite}
+  .e-auto text.sal{animation-name:a-sal}
+  .e-auto .nucleo{animation:a-nucleo 2s infinite}
+  @keyframes a-ent{0%,10%{fill:#fff}16%,100%{fill:#7a8ab0}}
+  @keyframes a-in{0%{stroke-dashoffset:10;opacity:1}10%{stroke-dashoffset:-100;opacity:1}11%,100%{opacity:0}}
+  @keyframes a-out{0%,11%{stroke-dashoffset:10;opacity:0}12%{opacity:1}22%{stroke-dashoffset:-100;opacity:1}23%,100%{opacity:0}}
+  @keyframes a-sal{0%,20%{fill:#7a8ab0}23%,30%{fill:#fff}38%,100%{fill:#7a8ab0}}
+  @keyframes a-nucleo{0%,38%{fill:rgba(0,144,255,.12)}48%{fill:rgba(0,144,255,.45)}70%,100%{fill:rgba(0,144,255,.12)}}
+
+  /* 03 Agentes: consulta, respuesta, y derivación a una persona */
+  .e-agente .m{transform-box:fill-box}
+  .e-agente .m1{animation:g-m1 10s infinite} .e-agente .m2{animation:g-m2 10s infinite}
+  .e-agente .m3{animation:g-m3 10s infinite} .e-agente .m4{animation:g-m4 10s infinite}
+  .e-agente .persona{animation:g-p 10s infinite}
+  .e-agente .e1{animation:g-e1 10s infinite} .e-agente .e2{animation:g-e2 10s infinite}
+  @keyframes g-m1{0%,3%{opacity:0;transform:translateY(4px)}8%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+  @keyframes g-m2{0%,21%{opacity:0;transform:translateY(4px)}25%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+  @keyframes g-m3{0%,36%{opacity:0;transform:translateY(4px)}40%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+  @keyframes g-m4{0%,54%{opacity:0;transform:translateY(4px)}58%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+  @keyframes g-p{0%,62%{opacity:0}68%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes g-e1{0%,11%{opacity:0}12%,20%{opacity:1}21%,100%{opacity:0}}
+  @keyframes g-e2{0%,44%{opacity:0}45%,53%{opacity:1}54%,100%{opacity:0}}
+
+  /* 04 Integraciones: las áreas alimentan la fuente única y el tablero crece */
+  .e-integ .in{animation:i-in 6s linear infinite}
+  .e-integ .out{animation:i-out 6s linear infinite}
+  .e-integ .nucleo{animation:i-nuc 6s infinite}
+  .e-integ .barra{animation:i-barra 6s infinite}
+  .e-integ .b1{animation-delay:.1s} .e-integ .b2{animation-delay:.2s} .e-integ .b3{animation-delay:.3s}
+  @keyframes i-in{0%{stroke-dashoffset:10;opacity:1}20%{stroke-dashoffset:-100;opacity:1}21%,100%{opacity:0}}
+  @keyframes i-nuc{0%,20%{fill:rgba(0,144,255,.12)}28%{fill:rgba(0,144,255,.45)}40%,100%{fill:rgba(0,144,255,.12)}}
+  @keyframes i-out{0%,26%{stroke-dashoffset:10;opacity:0}27%{opacity:1}38%{stroke-dashoffset:-100;opacity:1}39%,100%{opacity:0}}
+  @keyframes i-barra{0%,36%{transform:scaleY(.15)}50%,92%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+
+  /* 06 Consultoría: del desorden a estandarizar, automatizar y analizar */
+  .e-consul .bloque{animation:c-bloque 9s infinite}
+  .e-consul .flujo{animation:c-flujo 9s linear infinite}
+  .e-consul .nodo{animation:c-nodo 9s infinite}
+  .e-consul .linea-g{animation:c-linea 9s infinite}
+  .e-consul .s0{animation:c-s0 9s infinite} .e-consul .s1{animation:c-s1 9s infinite} .e-consul .s2{animation:c-s2 9s infinite}
+  @keyframes c-bloque{0%,6%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:.5}26%,92%{transform:none;opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:.5}}
+  @keyframes c-flujo{0%,32%{stroke-dashoffset:10;opacity:0}33%{opacity:1}56%{stroke-dashoffset:-100;opacity:1}57%,100%{opacity:0}}
+  @keyframes c-nodo{0%,36%{fill:var(--bg)}46%,92%{fill:var(--azul)}100%{fill:var(--bg)}}
+  @keyframes c-linea{0%,60%{stroke-dashoffset:100}80%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+  @keyframes c-s0{0%,28%{fill:#fff}34%,100%{fill:#7a8ab0}}
+  @keyframes c-s1{0%,32%{fill:#7a8ab0}36%,58%{fill:#fff}64%,100%{fill:#7a8ab0}}
+  @keyframes c-s2{0%,62%{fill:#7a8ab0}66%,92%{fill:#fff}96%,100%{fill:#7a8ab0}}
+}

@@ -13,11 +13,6 @@ hoja: "home"
 <body>
 {% include menu.html %}
 <main>
-<div id="intro" class="intro" hidden>
-  <video data-src="assets/video/intro.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-  <button class="btn bg" type="button" id="introSaltar">Saltar</button>
-</div>
-<script>try{if(!sessionStorage.getItem('giwaIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('intro').hidden=false}catch(e){}</script>
 
 <!-- 1 · Portada: el flujo de un sistema es la imagen protagonista -->
 <section class="banda hero">

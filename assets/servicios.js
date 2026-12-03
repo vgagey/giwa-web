@@ -1,3 +1,12 @@
+// Servicios: las escenas de cada servicio se animan sólo mientras están en pantalla.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('vista', e.isIntersecting); });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.escena').forEach(function (el) { obs.observe(el); });
+})();
+
 // Servicios: la línea de la metodología se llena al recorrerla y cada etapa se enciende al llegar.
 (function () {
   var linea = document.querySelector('.linea');

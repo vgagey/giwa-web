@@ -11,29 +11,6 @@
     menu.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
   });
 
-  // Intro: una vez por sesión.
-  var intro = document.getElementById('intro');
-  if (intro && !intro.hidden) {
-    var video = intro.querySelector('video');
-    var cerrar = function () {
-      if (intro.classList.contains('fuera')) return;
-      intro.classList.add('fuera');
-      document.body.classList.remove('sin-scroll');
-      try { sessionStorage.setItem('giwaIntro', '1'); } catch (e) {}
-      setTimeout(function () { intro.remove(); }, 800);
-    };
-    document.body.classList.add('sin-scroll');
-    video.muted = true;
-    video.src = video.dataset.src;
-    video.addEventListener('ended', cerrar);
-    video.addEventListener('error', cerrar);
-    intro.addEventListener('click', cerrar);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
-    var reproduccion = video.play();
-    if (reproduccion) reproduccion.catch(cerrar);
-    setTimeout(cerrar, 10000); // si el video no arranca, la web no queda tapada
-  }
-
   // Submenú de Demos: se abre con su flecha y se cierra al tocar en otro lado.
   document.querySelectorAll('.sub').forEach(function (sub) {
     var btn = sub.querySelector('.sub-btn');
@@ -49,6 +26,29 @@
       sub.classList.remove('abierto');
       sub.querySelector('.sub-btn').setAttribute('aria-expanded', 'false');
     });
+  });
+
+  // Casos: carrusel de slides con flechas y contador.
+  document.querySelectorAll('.carrusel').forEach(function (car) {
+    var pista = car.querySelector('.car-pista');
+    var total = pista.querySelectorAll('img').length;
+    var ant = car.querySelector('.car-ant'), sig = car.querySelector('.car-sig'), num = car.querySelector('.car-i');
+    function actual() { return Math.round(pista.scrollLeft / pista.clientWidth); }
+    function marcar() {
+      var i = actual();
+      num.textContent = i + 1;
+      ant.disabled = i === 0;
+      sig.disabled = i >= total - 1;
+    }
+    function ir(d) { pista.scrollTo({ left: (actual() + d) * pista.clientWidth, behavior: quieto ? 'auto' : 'smooth' }); }
+    ant.addEventListener('click', function () { ir(-1); });
+    sig.addEventListener('click', function () { ir(1); });
+    pista.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(1); }
+    });
+    pista.addEventListener('scroll', marcar, { passive: true });
+    marcar();
   });
 
   if (quieto) {
@@ -72,7 +72,7 @@
   });
 
   // El video de la banda se baja y corre sólo cuando está a la vista.
-  document.querySelectorAll('video[data-src]:not(#intro video)').forEach(function (v) {
+  document.querySelectorAll('video[data-src]').forEach(function (v) {
     new IntersectionObserver(function (entradas) {
       if (entradas[0].isIntersecting) {
         if (!v.src) v.src = v.dataset.src;
