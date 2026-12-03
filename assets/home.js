@@ -64,25 +64,16 @@
     }
   }
 
-  // Contacto: el chat se carga recién al tocar «Hablar con el agente» o el panel. Sin JS, el botón lleva a Contacto.
-  var boton = document.getElementById('abrirChat');
-  var caja = document.getElementById('chatCaja');
-  function abrirChat(e) {
-    if (e) e.preventDefault();
-    if (!caja.querySelector('iframe')) {
-      var f = document.createElement('iframe');
-      f.className = 'chat';
-      f.src = caja.getAttribute('data-src');
-      f.title = 'Chat con el agente de GIWA';
-      caja.innerHTML = '';
-      caja.appendChild(f);
-    }
-    boton.setAttribute('aria-expanded', 'true');
-    caja.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'nearest' });
+  // Seguridad: cada punto muestra su título; al tocarlo se abre su texto y se cierra el anterior.
+  // Sin JS todos quedan abiertos.
+  var segs = document.querySelectorAll('.seg-t');
+  function abrirSeg(b) {
+    segs.forEach(function (x) {
+      var si = x === b && x.getAttribute('aria-expanded') !== 'true';
+      x.setAttribute('aria-expanded', String(si));
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !si;
+    });
   }
-  if (boton && caja) {
-    boton.addEventListener('click', abrirChat);
-    var reposo = caja.querySelector('.chat-reposo');
-    if (reposo) reposo.addEventListener('click', abrirChat);
-  }
+  segs.forEach(function (b) { b.addEventListener('click', function () { abrirSeg(b); }); });
+  abrirSeg(null);
 })();
