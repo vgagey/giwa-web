@@ -25,10 +25,10 @@ hoja: "home"
     </div>
     <p class="flujo-tit">Ejemplo de un sistema</p>
     <ol class="flujo">
-      <li><span class="et"><span class="n">01</span> · Comunicación</span><span class="k">WhatsApp <small>consulta</small></span><span class="burb">Hola, ¿tienen turno el jueves?</span></li>
-      <li class="ia"><span class="et"><span class="n">02</span> · Inteligencia</span><span class="k">Agente <small>responde</small></span><span class="burb">Sí, a las <span class="n">10:30</span>. ¿Lo confirmo?</span></li>
-      <li><span class="et"><span class="n">03</span> · Gestión</span><span class="k">CRM <small>registra</small></span><span class="fila"><span>Turno</span><span class="n">10:30</span></span><span class="fila"><span>Estado</span><span>confirmado</span></span></li>
-      <li><span class="et"><span class="n">04</span> · Seguimiento</span><span class="k">Tablero <small>mide</small></span><span class="barras" aria-hidden="true"><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:92%"></i></span></li>
+      <li><span class="et"><i class="led" aria-hidden="true"></i><span class="n">01</span> · Comunicación<span class="n hora">09:41:02</span></span><span class="k">WhatsApp <small>consulta</small></span><span class="burb">Hola, ¿tienen turno el jueves?</span></li>
+      <li class="ia"><span class="et"><i class="led" aria-hidden="true"></i><span class="n">02</span> · Inteligencia<span class="n hora">09:41:03</span></span><span class="k">Agente <small>responde</small></span><span class="burb">Sí, a las <span class="n">10:30</span>. ¿Lo confirmo?</span></li>
+      <li><span class="et"><i class="led" aria-hidden="true"></i><span class="n">03</span> · Gestión<span class="n hora">09:41:03</span></span><span class="k">CRM <small>registra</small></span><span class="fila"><span>Turno</span><span class="n">10:30</span></span><span class="fila"><span>Estado</span><span class="ok">confirmado</span></span></li>
+      <li><span class="et"><i class="led" aria-hidden="true"></i><span class="n">04</span> · Seguimiento<span class="n hora">09:41:04</span></span><span class="k">Tablero <small>mide</small></span><span class="barras" aria-hidden="true"><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:92%"></i></span></li>
     </ol>
   </div>
 </section>
@@ -61,17 +61,17 @@ hoja: "home"
         </div>
       </div>
       <ul class="probs">
-        <li><button class="prob" type="button" data-p="dashboards" aria-pressed="false"><span class="pq">Ningún número coincide entre áreas.</span><span class="sv">Dashboards e inteligencia de negocio</span></button>
+        <li><button class="prob" type="button" data-p="dashboards" aria-pressed="false"><span class="pq">Ningún número coincide entre áreas.</span><span class="sv"><b>Visión</b> · Dashboards e inteligencia de negocio</span></button>
           <div class="sol" data-s="dashboards"><p>Los KPIs que importan, en tiempo real, con alertas ante desvíos.</p><a class="enlace" href="servicios/#s-dashboards">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
-        <li><button class="prob ia" type="button" data-p="agentes" aria-pressed="false"><span class="pq">El equipo responde las mismas consultas todo el día.</span><span class="sv">Agentes inteligentes e IA</span></button>
+        <li><button class="prob ia" type="button" data-p="agentes" aria-pressed="false"><span class="pq">El equipo responde las mismas consultas todo el día.</span><span class="sv"><b>Inteligencia</b> · Agentes inteligentes e IA</span></button>
           <div class="sol ia" data-s="agentes"><p>Atienden por WhatsApp o Teams, responden y derivan. Las <span class="n">24</span> horas.</p><a class="enlace" href="servicios/#s-agentes">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
-        <li><button class="prob" type="button" data-p="integraciones" aria-pressed="false"><span class="pq">Los sistemas funcionan, pero no se hablan.</span><span class="sv">Integraciones y CRM</span></button>
+        <li><button class="prob" type="button" data-p="integraciones" aria-pressed="false"><span class="pq">Los sistemas funcionan, pero no se hablan.</span><span class="sv"><b>Conexión</b> · Integraciones y CRM</span></button>
           <div class="sol" data-s="integraciones"><p>Conectan lo que ya usás. Sin pagar funciones que no usás.</p><a class="enlace" href="servicios/#s-integraciones">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
-        <li><button class="prob" type="button" data-p="automatizacion" aria-pressed="false"><span class="pq">Las tareas repetitivas se comen el día.</span><span class="sv">Automatizaciones de procesos</span></button>
+        <li><button class="prob" type="button" data-p="automatizacion" aria-pressed="false"><span class="pq">Las tareas repetitivas se comen el día.</span><span class="sv"><b>Velocidad</b> · Automatizaciones de procesos</span></button>
           <div class="sol" data-s="automatizacion"><p>Las tareas repetitivas pasan solas, con registro de cada paso.</p><a class="enlace" href="servicios/#s-automatizacion">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
-        <li><button class="prob" type="button" data-p="software" aria-pressed="false"><span class="pq">El proceso vive en planillas, mails y papeles.</span><span class="sv">Software y aplicaciones a medida</span></button>
+        <li><button class="prob" type="button" data-p="software" aria-pressed="false"><span class="pq">El proceso vive en planillas, mails y papeles.</span><span class="sv"><b>Estructura</b> · Software y aplicaciones a medida</span></button>
           <div class="sol" data-s="software"><p>Web y mobile para el proceso exacto de tu equipo.</p><a class="enlace" href="servicios/#s-software">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
-        <li><button class="prob" type="button" data-p="consultoria" aria-pressed="false"><span class="pq">Querés usar IA, pero no sabés dónde conviene.</span><span class="sv">Consultoría y arquitectura tecnológica</span></button>
+        <li><button class="prob" type="button" data-p="consultoria" aria-pressed="false"><span class="pq">Querés usar IA, pero no sabés dónde conviene.</span><span class="sv"><b>Criterio</b> · Consultoría y arquitectura tecnológica</span></button>
           <div class="sol" data-s="consultoria"><p>Escuchamos primero. Dónde conviene IA, dónde no, y una hoja de ruta ejecutable.</p><a class="enlace" href="servicios/#s-consultoria">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
       </ul>
     </div>
@@ -86,7 +86,7 @@ hoja: "home"
       <h2>¿Qué necesitás <em class="az">crear?</em></h2>
       <p class="lead">Software, automatizaciones, integraciones, agentes de IA o tableros. Contanos tu idea y te pasamos un presupuesto.</p>
     </div>
-    <div class="btns"><a class="btn bp" href="contacto/">Pedí un presupuesto <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn bg" href="servicios/">Ver servicios</a></div>
+    <div class="btns"><a class="btn bg" href="servicios/">Ver servicios</a></div>
   </div>
 </section>
 
@@ -107,17 +107,20 @@ hoja: "home"
 <!-- 5 · Seguridad: escudo y texto a la misma altura -->
 <section class="banda seguridad" id="seguridad">
   <div class="in seg">
-    <video class="escudo" data-src="assets/video/escudo.mp4" poster="assets/img/escudo-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="seg-izq">
+      <video class="escudo" data-src="assets/video/escudo.mp4" poster="assets/img/escudo-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <p class="seg-nota">Por NDA, tus datos no se usan para entrenar modelos externos. Trabajamos sobre Supabase o sobre la base de datos de tu empresa.</p>
+    </div>
     <div>
       <p class="ey">Seguridad y privacidad</p>
       <h2>¿Cómo la estás <em class="az">implementando?</em></h2>
       <p class="lead">Muchos gerentes sienten que la IA es un riesgo. No por la tecnología, sino por cómo se usa: información sensible en herramientas abiertas, procesos expuestos sin querer. La IA no es peligrosa cuando está bien diseñada, bien integrada y bien cuidada.</p>
       <ul class="seg-lista">
-        <li><h3>No reemplaza recursos</h3><p>Optimiza procesos, ordena la operación y libera tiempo para que tu equipo haga lo que realmente importa.</p></li>
-        <li><h3>No todo queda en la nube</h3><p>Diseñamos ecosistemas cerrados para que la información no se exponga, no se comparta ni se filtre.</p></li>
-        <li><h3>Cada empresa tiene su ritmo</h3><p>No forzamos la adopción. Acompañamos, enseñamos y construimos por etapas.</p></li>
-        <li><h3>La seguridad es parte del diseño</h3><p>Accesos, permisos, trazabilidad y auditoría, pensados para que tengas el control.</p></li>
-        <li><h3>El equipo aprende</h3><p>Capacitamos, explicamos y retroalimentamos. La IA se vuelve parte del equipo, no un riesgo.</p></li>
+        <li><h3><button class="seg-t" type="button" aria-expanded="true" aria-controls="seg-1">No reemplaza recursos</button></h3><p id="seg-1">Optimiza procesos, ordena la operación y libera tiempo para que tu equipo haga lo que realmente importa.</p></li>
+        <li><h3><button class="seg-t" type="button" aria-expanded="true" aria-controls="seg-2">No todo queda en la nube</button></h3><p id="seg-2">Diseñamos ecosistemas cerrados para que la información no se exponga, no se comparta ni se filtre.</p></li>
+        <li><h3><button class="seg-t" type="button" aria-expanded="true" aria-controls="seg-3">Cada empresa tiene su ritmo</button></h3><p id="seg-3">No forzamos la adopción. Acompañamos, enseñamos y construimos por etapas.</p></li>
+        <li><h3><button class="seg-t" type="button" aria-expanded="true" aria-controls="seg-4">La seguridad es parte del diseño</button></h3><p id="seg-4">Accesos, permisos, trazabilidad y auditoría, pensados para que tengas el control.</p></li>
+        <li><h3><button class="seg-t" type="button" aria-expanded="true" aria-controls="seg-5">El equipo aprende</button></h3><p id="seg-5">Capacitamos, explicamos y retroalimentamos. La IA se vuelve parte del equipo, no un riesgo.</p></li>
       </ul>
       <p class="seg-fin">Cuando se hace bien, la IA deja de ser un miedo y se convierte en una ventaja competitiva.</p>
     </div>
@@ -164,16 +167,13 @@ hoja: "home"
 
 <!-- 8 · Contacto -->
 <section class="banda cierre" id="contacto">
-  <div class="in contacto">
+  <div class="in crear">
     <div>
       <p class="ey">Contacto</p>
       <h2>Contanos qué querés <em class="az">resolver.</em></h2>
       <p class="lead">Escribile a nuestro agente: es el mismo tipo de agente que construimos para nuestros clientes.</p>
-      <div class="btns"><a class="btn bp" id="abrirChat" href="contacto/" aria-controls="chatCaja" aria-expanded="false">Hablar con el agente <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn bg" href="contacto/">Ir a contacto</a></div>
     </div>
-    <div class="chat-caja" id="chatCaja" data-src="https://script.google.com/macros/s/AKfycbxVI1hXi3opKFlpYPGbV7AqX45mo7vFtJMziZ6MiEj0vZ0IYBC9YndwXR57qGd9M5ez/exec?embed=1">
-      <button class="chat-reposo" type="button" aria-label="Abrir el chat con el agente"><span class="burb">Contanos qué querés resolver.</span><span class="campo">Escribí tu mensaje…</span></button>
-    </div>
+    <div class="btns"><a class="btn bp" href="contacto/">Hablemos <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 </main>

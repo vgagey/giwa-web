@@ -26,7 +26,7 @@
 /* ¿Qué construimos para vos?: una escena por servicio que muestra cómo funciona.
    Base = estado final (se ve igual con movimiento reducido). Se anima sólo en pantalla (.vista, servicios.js). */
 .escena{position:relative;margin:0 0 22px}
-.escena svg,.escena video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--b-tenue);border-radius:var(--r);background:radial-gradient(ellipse at 50% 40%,rgba(0,144,255,.08),transparent 70%),rgba(5,35,66,.18)}
+.escena svg,.escena video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--b-tenue);border-radius:var(--r);background:radial-gradient(ellipse at 50% 40%,rgba(0,144,255,.1),transparent 70%),linear-gradient(rgba(132,210,255,.05) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(132,210,255,.05) 1px,transparent 1px) 0 0/16px 16px,rgba(5,35,66,.18)}
 .escena figcaption{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--tx);text-shadow:0 1px 8px #060716}
 .escena text{font:500 11px Montserrat,sans-serif;fill:var(--mt)}
 .escena .chico{font-size:10px}
@@ -37,7 +37,7 @@
 .escena .carga{fill:var(--azul);transform-box:fill-box;transform-origin:left}
 .escena .nueva{fill:rgba(0,144,255,.45)}
 .escena .via{fill:none;stroke:rgba(132,210,255,.18);stroke-width:1.2}
-.escena .flujo{fill:none;stroke:#84D2FF;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:10 100;stroke-dashoffset:10;opacity:0}
+.escena .flujo{fill:none;stroke:#84D2FF;filter:drop-shadow(0 0 3px #3AB8FF);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:10 100;stroke-dashoffset:10;opacity:0}
 .escena .nucleo{fill:rgba(0,144,255,.12);stroke:var(--celeste);stroke-width:1.2}
 .escena .area{fill:#84D2FF}
 .escena .barra{fill:var(--azul);transform-box:fill-box;transform-origin:bottom}
@@ -45,9 +45,12 @@
 .escena .nodo{fill:var(--azul);stroke:#84D2FF}
 .escena .linea-g{fill:none;stroke:#84D2FF;stroke-width:2;stroke-linecap:round;stroke-dasharray:100}
 .escena .etapa{font-size:11px}
+.escena .estado text{font:400 8.5px var(--mono);fill:#84D2FF;letter-spacing:.02em}
+.escena .estado .led{fill:var(--ok)}
 /* Agentes: violeta (IA) */
 .e-agente .usr{fill:rgba(132,210,255,.1)}
-.e-agente .bot{fill:rgba(168,85,247,.2);stroke:rgba(168,85,247,.55)}
+.e-agente .bot{fill:rgba(0,144,255,.16);stroke:rgba(0,144,255,.5)}
+.e-agente .ia-p{fill:var(--violeta)}
 .e-agente .m text{fill:var(--tx)}
 .e-agente .esc circle{fill:var(--violeta)}
 .e-agente .esc{opacity:0}
@@ -56,6 +59,8 @@
 
 @media (prefers-reduced-motion:no-preference){
   .escena:not(.vista) *{animation-play-state:paused}
+  .escena .estado .led{animation:e-led 1.6s infinite}
+  @keyframes e-led{0%,100%{opacity:1}50%{opacity:.25}}
   .escena .t1{animation-delay:2s} .escena .t2{animation-delay:4s} .escena .t3{animation-delay:6s}
   .e-integ .t1{animation-delay:.15s} .e-integ .t2{animation-delay:.3s}
 
