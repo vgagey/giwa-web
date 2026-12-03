@@ -22,6 +22,17 @@
       el.setAttribute('aria-pressed', String(el.getAttribute('data-p') === p));
     });
   }
+  // Invitación: mientras nada está abierto, los puntos se encienden de a uno.
+  var pins = document.querySelectorAll('.pin');
+  var vuelta = 0;
+  if (pins.length && !quieto) {
+    setInterval(function () {
+      pins.forEach(function (el) { el.classList.remove('turno'); });
+      if (abierto) return;
+      pins[vuelta % pins.length].classList.add('turno');
+      vuelta++;
+    }, 1400);
+  }
   piezas.forEach(function (el) {
     var p = el.getAttribute('data-p');
     el.addEventListener('click', function () {
