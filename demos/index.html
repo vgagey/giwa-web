@@ -1,7 +1,7 @@
 ---
 raiz: "../"
 titulo: "Demos · GIWA {IA}"
-descripcion: "Conocé nuestras demos y pedí un código para probarlas."
+descripcion: "Probá nuestras demos abiertas o entrá al portal de demos con tu código."
 ---
 <!doctype html>
 <html lang="es">
@@ -13,37 +13,15 @@ descripcion: "Conocé nuestras demos y pedí un código para probarlas."
 <main>
 <section class="sec-w">
   <p class="sec">Demos</p>
-  <h1>Probalo <em class="vi">vos mismo.</em></h1>
-  <p class="lead">No te contamos lo que hacemos. Te lo mostramos. Para entrar a una demo necesitás un código personal.</p>
-  <button class="btn bp" type="button" data-pedir>Pedir acceso <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <p id="estado" class="nota aire" role="status">Cargando demos…</p>
-  <div id="demos" class="grid2"></div>
+  <h1>Probalo <em class="az">vos mismo.</em></h1>
+  <p class="lead">Algunas demos están abiertas. El resto está en nuestro portal de demos, con tu código de acceso.</p>
+  <a class="btn bp" href="https://app.giwa-ia.com/">Ir al portal de demos <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="grid2">
+    <article class="card"><p class="sec">Abierta</p><h3>Demo en Telegram</h3><p>Probá cómo se gestiona un negocio desde Telegram, con datos ficticios.</p><a class="btn bg" href="../telegram/">Abrir la demo <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+    <article class="card"><p class="sec">Abierta</p><h3>Costos de agentes</h3><p>Calculá cuánto cuesta un agente de IA en WhatsApp para tu negocio.</p><a class="btn bg" href="../simulador/">Abrir el simulador <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+  </div>
 </section>
 </main>
 {% include pie.html %}
-<div class="mo" id="moCodigo" hidden>
-  <form class="md" id="fCodigo">
-    <div class="mh"><h2 id="tCodigo">Ingresar</h2><button class="btn-ico" type="button" data-cerrar aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="fg"><label class="fl" for="codigo">Tu código</label><input class="fc n" id="codigo" required autocomplete="off" placeholder="GIWA-XXXX-XXXX"></div>
-    <p class="aviso" id="eCodigo" role="alert" hidden></p>
-    <div class="mf"><button class="btn bg" type="button" data-pedir>No tengo código</button><button class="btn bp" type="submit">Ingresar</button></div>
-  </form>
-</div>
-<div class="mo" id="moPedir" hidden>
-  <form class="md" id="fPedir">
-    <div class="mh"><h2>Pedir acceso</h2><button class="btn-ico" type="button" data-cerrar aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="fg"><label class="fl" for="nombre">Nombre y apellido</label><input class="fc" id="nombre" name="nombre" required maxlength="120" autocomplete="name"></div>
-    <div class="fg"><label class="fl" for="empresa">Empresa</label><input class="fc" id="empresa" name="empresa" required maxlength="120" autocomplete="organization"></div>
-    <div class="fg"><label class="fl" for="email">Email</label><input class="fc" id="email" name="email" type="email" required maxlength="160" autocomplete="email"></div>
-    <div class="fg"><label class="fl" for="telefono">Teléfono (opcional)</label><input class="fc" id="telefono" name="telefono" type="tel" maxlength="40" autocomplete="tel"></div>
-    <div class="fg"><label class="fl" for="interes">¿Qué demo te interesa?</label><select class="fc" id="interes" name="interes"><option>Todas</option></select></div>
-    <div class="fg"><label class="fl" for="mensaje">Contanos qué querés resolver (opcional)</label><textarea class="fc" id="mensaje" name="mensaje" rows="3" maxlength="1000"></textarea></div>
-    <div class="trampa" aria-hidden="true"><label>No completar<input name="sitio" tabindex="-1" autocomplete="off"></label></div>
-    <label class="acepta"><input type="checkbox" name="acepta" required> <span>Acepto que GIWA guarde estos datos para gestionar mi acceso, según la <a href="../quienes-somos/politica-privacidad/" target="_blank">política de integridad de datos</a>.</span></label>
-    <p class="aviso" id="ePedir" role="alert" hidden></p>
-    <div class="mf"><button class="btn bp" type="submit">Enviar solicitud</button></div>
-  </form>
-</div>
-<script src="../assets/demos.js"></script>
 </body>
 </html>
