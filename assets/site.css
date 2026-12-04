@@ -7,13 +7,13 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--mt);font:400 17px/1.7 Montserrat,Arial,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--mt);font:400 16px/1.65 Montserrat,Arial,sans-serif;overflow-x:hidden}
 body.sin-scroll{overflow:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--azul)}
 h1,h2,h3{margin:0 0 20px;color:var(--tx);font-weight:600;line-height:1.2;letter-spacing:-.01em}
-h1{font-size:clamp(32px,4.2vw,52px)}
-h2{font-size:clamp(26px,3vw,36px)}
+h1{font-size:clamp(30px,3.8vw,46px)}
+h2{font-size:clamp(24px,2.6vw,32px)}
 h3{font-size:17px;font-weight:500}
 em{font-style:normal}
 em.az{color:var(--azul)}
@@ -21,7 +21,7 @@ em.vi{color:var(--azul)}
 p{margin:0 0 18px}
 .nota{font-size:14px;color:var(--mt)}
 .aire{margin-top:32px}
-.lead{font-size:17px;max-width:640px}
+.lead{font-size:16px;max-width:640px}
 .sec{font-size:14px;font-weight:500;color:var(--mt);margin-bottom:14px}
 .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
@@ -58,7 +58,7 @@ p{margin:0 0 18px}
 .marq span{font-size:13px;font-weight:500;color:var(--mt);opacity:.7}
 
 /* Secciones */
-.sec-w{position:relative;max-width:1280px;margin:0 auto;padding:clamp(56px,6vw,80px) clamp(16px,4vw,48px)}
+.sec-w{position:relative;max-width:1280px;margin:0 auto;padding:clamp(44px,5vw,64px) clamp(16px,4vw,48px)}
 /* Transición suave entre secciones: una línea que se desvanece en los bordes */
 .sec-w + .sec-w::before{content:"";position:absolute;top:0;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);height:1px;background:linear-gradient(90deg,transparent,var(--b-tenue) 30%,var(--b-tenue) 70%,transparent)}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:start}
@@ -72,9 +72,9 @@ p{margin:0 0 18px}
 .caso img{border-radius:var(--r)}
 .caso h2{font-size:28px}
 /* Página de cada caso: texto a la izquierda, slides en carrusel a la derecha */
-.caso-pag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:64px;align-items:start}
+.caso-pag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:56px;align-items:start}
 .caso-pag .lectura{max-width:none}
-.caso-pag .lectura p,.caso-pag .lectura li{font-size:16.5px}
+.caso-pag .lectura p,.caso-pag .lectura li{font-size:15px}
 .carrusel{position:sticky;top:96px}
 .car-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border:1px solid var(--b-tenue);border-radius:var(--r)}
 .car-pista::-webkit-scrollbar{display:none}
@@ -229,11 +229,11 @@ input.n{font-family:var(--mono);text-transform:uppercase}
 @media (max-width:900px){
   .hero,.dos,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}
   .caso-pag{grid-template-columns:minmax(0,1fr);gap:40px}
-  .carrusel{position:static;width:min(420px,100%);margin:0 auto}
+  .carrusel{position:static;width:min(340px,100%);margin:0 auto}
   .hero{gap:24px}
   .hero-marco{max-width:300px}
   .serv-txt h3{min-height:0}
-  body{font-size:16px}
+  body{font-size:15px}
 }
 @media (max-width:720px){
   .marca img{width:130px}

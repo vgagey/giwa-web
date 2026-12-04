@@ -12,6 +12,14 @@
     marcar();
   }
 
+  // Ejemplo de un sistema: el canal de entrada cambia en cada vuelta del dato (mismo ciclo que el CSS, 7 s).
+  var canal = document.querySelector('.flujo .canal');
+  if (canal && !quieto) {
+    var canales = ['WhatsApp', 'Teams', 'Telegram'];
+    var nc = 0;
+    setInterval(function () { nc = (nc + 1) % canales.length; canal.textContent = canales[nc]; }, 7000);
+  }
+
   // Problemas y soluciones: cada punto del elefante muestra una palabra; tocarlo, o tocar un problema de la
   // lista, abre su solución dentro de la lista. Todo arranca cerrado; tocar de nuevo lo abierto lo cierra.
   var piezas = document.querySelectorAll('.eco [data-p]');
