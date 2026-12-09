@@ -8,6 +8,8 @@ hoja: "home"
 <html lang="es">
 <head>
 {% include head.html %}
+<link rel="stylesheet" href="assets/cotizador.css">
+<script src="assets/cotizador.js" defer></script>
 <script src="assets/home.js" defer></script>
 </head>
 <body>
@@ -75,18 +77,6 @@ hoja: "home"
           <div class="sol" data-s="consultoria"><p>Escuchamos primero. Dónde conviene IA, dónde no, y una hoja de ruta ejecutable.</p><a class="enlace" href="servicios/#s-consultoria">Ver el servicio <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- 3 · Presupuesto: lo que construimos está completo en Servicios -->
-<section class="banda" id="crear">
-  <div class="in crear">
-    <div>
-      <p class="ey">Presupuesto</p>
-      <h2>¿Qué necesitás <em class="az">crear?</em></h2>
-      <p class="lead">Software, automatizaciones, integraciones, agentes de IA o tableros. Contanos tu idea y te pasamos un presupuesto.</p>
-    </div>
-    <div class="btns"><a class="btn bg" href="servicios/">Ver servicios</a></div>
   </div>
 </section>
 
@@ -167,14 +157,25 @@ hoja: "home"
 
 <!-- 8 · Contacto -->
 <section class="banda cierre" id="contacto">
-  <div class="in crear">
+  <form class="in cot-home" action="contacto/" method="get">
     <div>
-      <p class="ey">Contacto</p>
-      <h2>Contanos qué querés <em class="az">resolver.</em></h2>
-      <p class="lead">Escribile a nuestro agente: es el mismo tipo de agente que construimos para nuestros clientes.</p>
+      <p class="ey">Presupuesto</p>
+      <h2 id="cot-tit">¿Qué necesitás <em class="az">crear?</em></h2>
+      <p class="lead">Elegí lo que necesitás, contanos tu idea y te pasamos un presupuesto.</p>
     </div>
-    <div class="btns"><a class="btn bp" href="contacto/">Hablemos <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </div>
+    <div>
+      <div class="ops" role="group" aria-labelledby="cot-tit">
+        <label class="op"><input type="checkbox" name="m" value="software"><span>Software</span></label>
+        <label class="op"><input type="checkbox" name="m" value="automatizacion"><span>Automatizaciones</span></label>
+        <label class="op"><input type="checkbox" name="m" value="agentes"><span>Agentes de IA</span></label>
+        <label class="op"><input type="checkbox" name="m" value="integraciones"><span>Integraciones</span></label>
+        <label class="op"><input type="checkbox" name="m" value="dashboards"><span>Dashboards</span></label>
+        <label class="op"><input type="checkbox" name="m" value="consultoria"><span>Consultoría</span></label>
+        <label class="op"><input type="checkbox" name="m" value="nose"><span>No sé todavía</span></label>
+      </div>
+      <div class="btns"><button class="btn bp" type="submit">Pedir presupuesto <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </form>
 </section>
 </main>
 {% include pie.html %}
