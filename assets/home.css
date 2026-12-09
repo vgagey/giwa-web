@@ -171,10 +171,6 @@ em{font-style:normal}
 .js .sol{display:none}
 .js .prob[aria-pressed="true"] + .sol{display:block;animation:entra .3s ease both}
 
-/* 3 · ¿Qué necesitás crear?: título a la izquierda, botones a la derecha */
-.crear{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px;align-items:end}
-.crear .btns{margin-top:0}
-
 /* 4 · Por qué GIWA: la huella en el centro, los tres criterios alrededor; se ilumina por tramos */
 .porque{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 120px;grid-template-areas:"tit tit tit huella" "c1 c2 c3 huella";gap:28px 40px;align-items:start}
 .porque-tit{grid-area:tit}
@@ -222,7 +218,7 @@ em{font-style:normal}
 .cli-in li{padding:0 clamp(20px,2.5vw,36px)}
 .cli-in img{width:140px;height:auto;opacity:.7;transition:opacity .2s}
 .cli-in img:hover{opacity:1}
-/* 8 · Contacto: mismo diseño que «¿Qué necesitás crear?»; la conversación vive sólo en /contacto/ */
+/* 8 · Presupuesto: estilos en cotizador.css */
 
 /* Pie (igual al de site.css) */
 .pie{max-width:var(--ancho);margin:0 auto;padding:56px var(--gutter) 32px;border-top:1px solid var(--hair);font-size:14px}
@@ -252,7 +248,6 @@ em{font-style:normal}
   .huella{width:150px}
   .seg-izq{position:static}
   .escudo{max-width:340px}
-  .crear{grid-template-columns:minmax(0,1fr)}
   body{font-size:14.5px}
 }
 @media (max-width:720px){
@@ -277,7 +272,6 @@ em{font-style:normal}
   .porque{grid-template-columns:minmax(0,1fr);grid-template-areas:"tit" "huella" "c1" "c2" "c3";gap:28px}
   .huella{width:100%;max-width:none;aspect-ratio:auto;height:140px;object-position:center 45%;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 55%,transparent 100%)}
   .escudo{max-width:220px}
-  .crear .btns .btn{flex:1 1 100%}
             .demo-card{grid-template-columns:minmax(0,1fr);justify-items:center;padding:20px}
   .demo-txt{justify-items:stretch}
   .tel{width:min(180px,100%)}
