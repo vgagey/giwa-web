@@ -158,23 +158,13 @@ hoja: "home"
 <!-- 8 · Contacto -->
 <section class="banda cierre" id="contacto">
   <form class="in cot-home" action="contacto/" method="get">
-    <div>
-      <p class="ey">Presupuesto</p>
-      <h2 id="cot-tit">¿Qué necesitás <em class="az">crear?</em></h2>
-      <p class="lead">Elegí lo que necesitás, contanos tu idea y te pasamos un presupuesto.</p>
+    <p class="ey">Presupuesto</p>
+    <h2 id="cot-tit">¿Qué necesitás <em class="az">crear?</em></h2>
+    <p class="lead">Elegí lo que necesitás, contanos tu idea y te pasamos un presupuesto.</p>
+    <div class="tjs" role="group" aria-labelledby="cot-tit">
+{% include cot-servicios.html %}
     </div>
-    <div>
-      <div class="ops" role="group" aria-labelledby="cot-tit">
-        <label class="op"><input type="checkbox" name="m" value="software"><span>Software</span></label>
-        <label class="op"><input type="checkbox" name="m" value="automatizacion"><span>Automatizaciones</span></label>
-        <label class="op"><input type="checkbox" name="m" value="agentes"><span>Agentes de IA</span></label>
-        <label class="op"><input type="checkbox" name="m" value="integraciones"><span>Integraciones</span></label>
-        <label class="op"><input type="checkbox" name="m" value="dashboards"><span>Dashboards</span></label>
-        <label class="op"><input type="checkbox" name="m" value="consultoria"><span>Consultoría</span></label>
-        <label class="op"><input type="checkbox" name="m" value="nose"><span>No sé todavía</span></label>
-      </div>
-      <div class="btns"><button class="btn bp" type="submit">Pedir presupuesto <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-    </div>
+    <div class="btns"><button class="btn bp" type="submit">Pedir presupuesto <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </form>
 </section>
 </main>
