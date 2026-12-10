@@ -17,8 +17,74 @@
   var pasos = Array.prototype.slice.call(f.querySelectorAll('.cot-paso'));
   var actual = 'servicios';
 
+  function nodo(tag, clase, texto) {
+    var el = document.createElement(tag);
+    if (clase) el.className = clase;
+    if (texto) el.textContent = texto;
+    return el;
+  }
+  function casilla(nombre, valor) {
+    var i = nodo('input');
+    i.type = 'checkbox';
+    i.name = nombre;
+    i.value = valor;
+    return i;
+  }
+  function icono(trazo) {
+    var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+    svg.setAttribute('class', 'ico');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    path.setAttribute('d', trazo);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  // Lo que se abre al elegir una tarjeta: botones de opciones o un campo de texto.
+  function abrible(d) {
+    if (!d.opciones && !d.campo) return null;
+    var extra = nodo('div', 'tj-ex');
+    extra.hidden = true;
+    if (d.campo) {
+      var campo = nodo('input', 'fc');
+      campo.type = 'text';
+      campo.maxLength = 120;
+      campo.placeholder = d.campo;
+      campo.setAttribute('aria-label', d.campo);
+      extra.appendChild(campo);
+      return extra;
+    }
+    extra.classList.add('ops');
+    extra.setAttribute('role', 'group');
+    extra.setAttribute('aria-label', d.titulo);
+    d.opciones.forEach(function (o) {
+      var op = nodo('label', 'op');
+      op.appendChild(casilla('o-' + d.id, o));
+      op.appendChild(nodo('span', '', o));
+      extra.appendChild(op);
+    });
+    return extra;
+  }
+
+  // Paso 2: una tarjeta por funcionalidad del catálogo.
+  var funciones = window.COTIZADOR.map(function (d) {
+    var caja = nodo('div', 'tj'), label = nodo('label'), input = casilla('f', d.id), extra = abrible(d);
+    var t = nodo('span', 'tj-t', d.titulo), ok = nodo('i', 'tj-ok');
+    t.appendChild(nodo('span', 'tj-d', d.detalle));
+    ok.setAttribute('aria-hidden', 'true');
+    [input, icono(d.icono), t, ok].forEach(function (x) { label.appendChild(x); });
+    caja.appendChild(label);
+    if (extra) caja.appendChild(extra);
+    input.addEventListener('change', function () {
+      if (extra) extra.hidden = !input.checked;
+      rotular();
+    });
+    $('cot-func').appendChild(caja);
+    return { d: d, caja: caja, input: input, extra: extra };
+  });
+
   function elegidos() { return modulos.filter(function (m) { return m.checked; }); }
-  function texto(input) { return input.parentNode.textContent.trim(); }
+  function titulo(input) { return input.parentNode.querySelector('.tj-t').firstChild.textContent.trim(); }
   function plazo() { var p = f.querySelector('input[name="plazo"]:checked'); return p ? p.value : ''; }
 
   // Sin servicios concretos no hay nada que detallar: ese paso se saltea.
@@ -27,23 +93,28 @@
     return ['servicios', 'detalle', 'plazo', 'datos'].filter(function (p) { return p !== 'detalle' || concreto || !elegidos().length; });
   }
 
-  // Sólo cuenta el detalle de los servicios que siguen elegidos.
-  function detalle() {
-    return elegidos().map(function (m) {
-      var grupo = f.querySelector('[data-det="' + m.value + '"]');
-      var ops = grupo ? Array.prototype.map.call(grupo.querySelectorAll('input:checked'), function (i) { return i.value; }) : [];
-      return ops.length ? texto(m) + ': ' + ops.join(', ') : '';
-    }).filter(Boolean).join(' · ');
+  function corresponde(fn) {
+    return elegidos().some(function (m) { return fn.d.servicios.indexOf(m.value) !== -1; });
   }
 
-  function servicios() { return elegidos().map(texto).join(', '); }
+  // Una línea por funcionalidad. Sólo cuentan las de los servicios que siguen elegidos.
+  function detalle() {
+    return funciones.filter(function (fn) { return fn.input.checked && corresponde(fn); }).map(function (fn) {
+      var mas = fn.d.campo ? fn.extra.querySelector('input').value.trim()
+        : fn.d.opciones ? Array.prototype.map.call(fn.extra.querySelectorAll('input:checked'), function (i) { return i.value; }).join(', ')
+        : '';
+      return fn.d.titulo + (mas ? ': ' + mas : '');
+    }).join('\n');
+  }
+
+  function servicios() { return elegidos().map(titulo).join(', '); }
 
   function aviso(t) { $('cot-aviso').textContent = t; $('cot-aviso').hidden = !t; }
 
   function resumen() {
     var dl = $('cot-res');
     dl.textContent = '';
-    [['Necesitás', servicios()], ['Incluye', detalle()], ['Para cuándo', plazo()]].forEach(function (r) {
+    [['Necesitás', servicios()], ['Funcionalidades', detalle()], ['Para cuándo', plazo()]].forEach(function (r) {
       if (!r[1]) return;
       var dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = r[0];
@@ -51,6 +122,11 @@
       dl.appendChild(dt);
       dl.appendChild(dd);
     });
+  }
+
+  function rotular() {
+    $('cot-sig').textContent = actual === 'datos' ? 'Solicitar presupuesto'
+      : actual === 'detalle' && !detalle() ? 'Saltear' : 'Siguiente';
   }
 
   function progreso() {
@@ -63,13 +139,11 @@
   function ir(paso, enfocar) {
     actual = paso;
     pasos.forEach(function (p) { p.hidden = p.getAttribute('data-paso') !== paso; });
-    f.querySelectorAll('.det').forEach(function (d) {
-      d.hidden = !elegidos().some(function (m) { return m.value === d.getAttribute('data-det'); });
-    });
+    funciones.forEach(function (fn) { fn.caja.hidden = !corresponde(fn); });
     if (paso === 'datos') resumen();
     progreso();
     $('cot-ant').hidden = paso === 'servicios';
-    $('cot-sig').textContent = paso === 'datos' ? 'Pedir presupuesto' : 'Siguiente';
+    rotular();
     aviso('');
     if (!enfocar) return;
     f.querySelector('[data-paso="' + paso + '"] legend').focus({ preventScroll: true });
@@ -81,7 +155,6 @@
     if (actual === 'plazo' && !plazo()) return 'Elegí para cuándo lo necesitás.';
     if (actual !== 'datos') return '';
     var mal = !f.nombre.value.trim() ? [f.nombre, 'Completá tu nombre.']
-      : !f.empresa.value.trim() ? [f.empresa, 'Completá tu empresa.']
       : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()) ? [f.email, 'Revisá el email.']
       : !f.acepta.checked ? [f.acepta, 'Necesitamos que aceptes la política de datos.'] : null;
     if (!mal) return '';
@@ -97,7 +170,8 @@
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         action: 'presupuesto', servicios: servicios(), detalle: detalle(), plazo: plazo(),
-        nombre: f.nombre.value, empresa: f.empresa.value, email: f.email.value, idea: f.idea.value,
+        nombre: f.nombre.value, empresa: f.empresa.value, email: f.email.value,
+        telefono: f.telefono.value, idea: f.idea.value,
         sitio: f.sitio.value, acepta: f.acepta.checked
       })
     })
@@ -111,7 +185,7 @@
       .catch(function () { aviso('No pudimos enviarlo. Probá de nuevo en un rato.'); })
       .finally(function () {
         boton.disabled = $('cot-ant').disabled = false;
-        boton.textContent = 'Pedir presupuesto';
+        rotular();
       });
   }
 

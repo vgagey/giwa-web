@@ -8,6 +8,7 @@ descripcion: "Elegí lo que necesitás, contanos tu idea y te pasamos un presupu
 <head>
 {% include head.html %}
 <link rel="stylesheet" href="../assets/cotizador.css">
+<script src="../assets/cotizador-catalogo.js" defer></script>
 <script src="../assets/cotizador.js" defer></script>
 </head>
 <body>
@@ -27,89 +28,38 @@ descripcion: "Elegí lo que necesitás, contanos tu idea y te pasamos un presupu
       <fieldset class="cot-paso" data-paso="servicios">
         <legend tabindex="-1">¿Qué necesitás crear?</legend>
         <p class="cot-ay">Podés elegir más de uno.</p>
-        <div class="ops">
-          <label class="op"><input type="checkbox" name="m" value="software"><span>Software</span></label>
-          <label class="op"><input type="checkbox" name="m" value="automatizacion"><span>Automatizaciones</span></label>
-          <label class="op"><input type="checkbox" name="m" value="agentes"><span>Agentes de IA</span></label>
-          <label class="op"><input type="checkbox" name="m" value="integraciones"><span>Integraciones</span></label>
-          <label class="op"><input type="checkbox" name="m" value="dashboards"><span>Dashboards</span></label>
-          <label class="op"><input type="checkbox" name="m" value="consultoria"><span>Consultoría</span></label>
-          <label class="op"><input type="checkbox" name="m" value="nose"><span>No sé todavía</span></label>
+        <div class="tjs">
+{% include cot-servicios.html %}
         </div>
       </fieldset>
 
+      <!-- Las tarjetas de este paso salen de assets/cotizador-catalogo.js -->
       <fieldset class="cot-paso" data-paso="detalle">
-        <legend tabindex="-1">¿Qué tiene que incluir?</legend>
-        <p class="cot-ay">Si no estás seguro, seguí sin marcar nada.</p>
-        <div class="det" data-det="software" role="group" aria-label="Software">
-          <p class="det-t">Software</p>
-          <div class="ops">
-            <label class="op"><input type="checkbox" name="d" value="App para celular"><span>App para celular</span></label>
-            <label class="op"><input type="checkbox" name="d" value="App web"><span>App web</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Gestión de un proceso interno"><span>Gestión de un proceso interno</span></label>
-          </div>
-        </div>
-        <div class="det" data-det="automatizacion" role="group" aria-label="Automatizaciones">
-          <p class="det-t">Automatizaciones</p>
-          <div class="ops">
-            <label class="op"><input type="checkbox" name="d" value="Tareas repetitivas"><span>Tareas repetitivas</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Correos y facturas"><span>Correos y facturas</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Aprobaciones"><span>Aprobaciones</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Reportes"><span>Reportes</span></label>
-          </div>
-        </div>
-        <div class="det" data-det="agentes" role="group" aria-label="Agentes de IA">
-          <p class="det-t">Agentes de IA</p>
-          <div class="ops">
-            <label class="op"><input type="checkbox" name="d" value="WhatsApp"><span>WhatsApp</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Teams"><span>Teams</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Telegram"><span>Telegram</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Atención las 24 hs"><span>Atención las <span class="cifra">24</span> hs</span></label>
-          </div>
-        </div>
-        <div class="det" data-det="integraciones" role="group" aria-label="Integraciones">
-          <p class="det-t">Integraciones</p>
-          <div class="ops">
-            <label class="op"><input type="checkbox" name="d" value="Conectar sistemas existentes"><span>Conectar sistemas existentes</span></label>
-            <label class="op"><input type="checkbox" name="d" value="CRM a medida"><span>CRM a medida</span></label>
-          </div>
-        </div>
-        <div class="det" data-det="dashboards" role="group" aria-label="Dashboards">
-          <p class="det-t">Dashboards</p>
-          <div class="ops">
-            <label class="op"><input type="checkbox" name="d" value="Tablero en tiempo real"><span>Tablero en tiempo real</span></label>
-            <label class="op"><input type="checkbox" name="d" value="KPIs del negocio"><span>KPIs del negocio</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Alertas ante desvíos"><span>Alertas ante desvíos</span></label>
-          </div>
-        </div>
-        <div class="det" data-det="consultoria" role="group" aria-label="Consultoría">
-          <p class="det-t">Consultoría</p>
-          <div class="ops">
-            <label class="op"><input type="checkbox" name="d" value="Análisis de la operación"><span>Análisis de la operación</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Dónde aplicar IA"><span>Dónde aplicar IA</span></label>
-            <label class="op"><input type="checkbox" name="d" value="Hoja de ruta"><span>Hoja de ruta</span></label>
-          </div>
-        </div>
+        <legend tabindex="-1">¿Qué funcionalidades necesitás?</legend>
+        <p class="cot-ay">Tocá lo que te sirva. Podés saltear este paso.</p>
+        <div class="tjs" id="cot-func"></div>
       </fieldset>
 
       <fieldset class="cot-paso" data-paso="plazo">
-        <legend tabindex="-1">¿Para cuándo?</legend>
-        <div class="ops">
-          <label class="op"><input type="radio" name="plazo" value="Lo antes posible"><span>Lo antes posible</span></label>
-          <label class="op"><input type="radio" name="plazo" value="En los próximos meses"><span>En los próximos meses</span></label>
-          <label class="op"><input type="radio" name="plazo" value="Estoy explorando"><span>Estoy explorando</span></label>
+        <legend tabindex="-1">¿Para cuándo lo necesitás?</legend>
+        <div class="tjs">
+          <div class="tj"><label><input type="radio" name="plazo" value="Lo antes posible"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span class="tj-t">Lo antes posible<span class="tj-d">Es una prioridad</span></span><i class="tj-ok" aria-hidden="true"></i></label></div>
+          <div class="tj"><label><input type="radio" name="plazo" value="En los próximos meses"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span class="tj-t">En los próximos meses<span class="tj-d">Lo estamos planificando</span></span><i class="tj-ok" aria-hidden="true"></i></label></div>
+          <div class="tj"><label><input type="radio" name="plazo" value="Sin fecha definida"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="tj-t">Sin fecha definida<span class="tj-d">Estamos explorando</span></span><i class="tj-ok" aria-hidden="true"></i></label></div>
         </div>
       </fieldset>
 
       <fieldset class="cot-paso" data-paso="datos">
-        <legend tabindex="-1">Tus datos</legend>
+        <legend tabindex="-1">Tu pedido</legend>
         <dl class="cot-res" id="cot-res"></dl>
+        <p class="cot-ay">Los campos con * son obligatorios.</p>
         <div class="cot-dos">
-          <div class="fg"><label class="fl" for="c-nombre">Nombre</label><input class="fc" id="c-nombre" name="nombre" autocomplete="name" maxlength="120" required></div>
-          <div class="fg"><label class="fl" for="c-empresa">Empresa</label><input class="fc" id="c-empresa" name="empresa" autocomplete="organization" maxlength="120" required></div>
+          <div class="fg"><label class="fl" for="c-nombre">Nombre *</label><input class="fc" id="c-nombre" name="nombre" autocomplete="name" maxlength="120" required></div>
+          <div class="fg"><label class="fl" for="c-email">Email *</label><input class="fc" id="c-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+          <div class="fg"><label class="fl" for="c-tel">Teléfono / WhatsApp</label><input class="fc cifra" id="c-tel" name="telefono" type="tel" autocomplete="tel" maxlength="40"></div>
+          <div class="fg"><label class="fl" for="c-empresa">Empresa</label><input class="fc" id="c-empresa" name="empresa" autocomplete="organization" maxlength="120"></div>
         </div>
-        <div class="fg"><label class="fl" for="c-email">Email</label><input class="fc" id="c-email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
-        <div class="fg"><label class="fl" for="c-idea">Contanos tu idea</label><textarea class="fc" id="c-idea" name="idea" rows="4" maxlength="2000"></textarea></div>
+        <div class="fg"><label class="fl" for="c-idea">¿Algo más que quieras contarnos?</label><textarea class="fc" id="c-idea" name="idea" rows="3" maxlength="2000"></textarea></div>
         <div class="trampa" aria-hidden="true"><label for="c-sitio">Sitio</label><input id="c-sitio" name="sitio" tabindex="-1" autocomplete="off"></div>
         <label class="acepta"><input type="checkbox" name="acepta" required> <span>Acepto que GIWA guarde estos datos para responder mi pedido, según la <a href="../quienes-somos/politica-privacidad/" target="_blank" rel="noopener">política de integridad de datos</a>.</span></label>
       </fieldset>
