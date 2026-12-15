@@ -1,6 +1,6 @@
 // Cotizador. En la home sólo se elige el paso 1 y el formulario lleva a /contacto/?m=…, donde sigue con eso marcado.
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbyz5Ls8V82rhw46viY9YZrwL_v59tiiOGmshU9_WG4bFDjFfUGld1JFIpC7RHL-FxscJg/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbzWCaQA7M-9hqMRGVmHukGbpa3nrHOexUr6SJ-amC9DdrDOjzkoM1mDleJxBq3OSSYt-w/exec';
 
   // «No sé todavía» y los servicios se excluyen entre sí.
   var modulos = Array.prototype.slice.call(document.querySelectorAll('input[name="m"]'));
