@@ -1,6 +1,6 @@
-# Dirección pública del sitio, sin barra final. Al pasar al dominio propio se cambia sólo acá.
+# Dirección pública del sitio, sin barra final. Cuando el dominio propio apunte acá, cambiarla por https://www.giwa-ia.com
 dominio: "https://vgagey.github.io/giwa-web"
 
 # Canales de contacto. Mientras estén vacíos, no se muestran.
-whatsapp: ""   # Sólo números, con código de país: 54911XXXXXXXX
-email: ""
+whatsapp: "5491141758991"   # Sólo números, con código de país: 54911XXXXXXXX
+email: "info@giwa-ia.com"
