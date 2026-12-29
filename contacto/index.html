@@ -19,6 +19,7 @@ descripcion: "Elegí lo que necesitás, contanos tu idea y te pasamos un presupu
     <p class="sec">Presupuesto</p>
     <h1>¿Qué necesitás <em class="az">crear?</em></h1>
     <p class="lead">Elegí lo que necesitás, contanos tu idea y te pasamos un presupuesto.</p>
+    {% if site.whatsapp != "" or site.email != "" %}<p class="cot-dir">¿Preferís hablar directo?{% if site.whatsapp != "" %} <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}{% if site.whatsapp != "" and site.email != "" %} ·{% endif %}{% if site.email != "" %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</p>{% endif %}
   </div>
   <div>
     <form class="cot" id="cotizador" novalidate>

@@ -113,8 +113,8 @@ p{margin:0 0 18px}
 
 /* Botones */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:11px 26px;border:1px solid transparent;border-radius:var(--r-btn);font:500 15px Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,opacity .2s,color .2s}
-.bp{background:var(--violeta);color:#060716}
-.bp:hover{opacity:.88}
+.bp{background:linear-gradient(100deg,var(--azul) 62%,#6f6cf6);color:#fff;font-weight:600}
+.bp:hover{opacity:.9}
 .bg{background:transparent;color:var(--tx);border-color:rgba(240,244,255,.25)}
 .bg:hover{border-color:var(--tx)}
 /* Quiénes somos: una sola acción principal por pantalla */
@@ -210,6 +210,8 @@ input.n{font-family:var(--mono);text-transform:uppercase}
 .pie-tit{margin:0 0 4px;color:var(--tx);font-weight:600}
 .pie-col a{color:var(--mt);text-decoration:none;transition:color .2s}
 .pie-col a:hover{color:var(--azul)}
+.pie-dato a{display:inline-block;padding:6px 0;color:var(--mt);overflow-wrap:anywhere}
+.pie-dato a:hover{color:var(--azul)}
 .pie-redes{display:flex;gap:12px;margin:18px 0 0}
 .pie-redes .btn-ico{width:44px;height:44px;border:1px solid var(--b-tenue);border-radius:50%;color:var(--tx)}
 .pie-redes .btn-ico:hover{border-color:var(--azul);color:var(--azul)}
