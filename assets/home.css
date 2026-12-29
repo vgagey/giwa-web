@@ -53,7 +53,7 @@ em{font-style:normal}
 /* Botones: el principal es azul con un degradé leve a violeta (variante sólo de la home) */
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:11px 22px;border:1px solid transparent;border-radius:4px;font:500 15px var(--sans);text-decoration:none;cursor:pointer;transition:opacity .2s,border-color .2s,color .2s}
-.bp{background:linear-gradient(100deg,var(--azul) 62%,#6f6cf6);color:#fff;font-weight:600}
+.bp{background:linear-gradient(100deg,#0074D9 62%,#5f5be8);color:#fff;font-weight:600}
 .bp:hover{opacity:.9}
 .bg{background:transparent;color:var(--tx);border-color:rgba(238,243,255,.25)}
 .bg:hover{border-color:var(--tx)}
