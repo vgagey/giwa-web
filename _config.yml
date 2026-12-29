@@ -7,3 +7,6 @@ email: "info@giwa-ia.com"
 
 # Google Analytics 4 (G-XXXXXXXXXX). Vacío: no se carga nada ni se mide.
 analytics: "G-2CSC32Y3EQ"
+
+# Archivos del repo que no se publican.
+exclude: ["README.md"]
