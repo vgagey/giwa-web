@@ -1,0 +1,26 @@
+---
+raiz: ""
+titulo: "Página no encontrada · GIWA {IA}"
+descripcion: "La página que buscás no existe o cambió de dirección."
+buscadores: false
+---
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Se muestra en cualquier dirección inexistente: la base hace que los enlaces funcionen igual. -->
+<base href="{{ site.dominio }}/">
+{% include head.html %}
+</head>
+<body>
+{% include menu.html %}
+<main>
+<section class="sec-w">
+  <p class="sec">Error 404</p>
+  <h1>No encontramos esta <em class="az">página.</em></h1>
+  <p class="lead">Puede que haya cambiado de dirección o que el enlace esté mal escrito.</p>
+  <div class="acciones"><a class="btn bp" href="./">Ir al inicio</a><a class="btn bg" href="contacto/">Hablemos</a></div>
+</section>
+</main>
+{% include pie.html %}
+</body>
+</html>

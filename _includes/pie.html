@@ -5,6 +5,8 @@
     <div class="pie-marca">
       <a href="{{ r }}"><img src="{{ p }}assets/img/logo.png" alt="GIWA {IA}" width="120" height="28"></a>
       <p>Moldes <span class="n">1448</span>, CABA, Argentina</p>
+      {% if site.whatsapp != "" %}<p class="pie-dato"><a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></p>{% endif %}
+      {% if site.email != "" %}<p class="pie-dato"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
       <p class="pie-redes">
         <a class="btn-ico" href="https://www.instagram.com/Giwa.ia" target="_blank" rel="noopener" aria-label="Instagram de GIWA" title="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
         <a class="btn-ico" href="https://www.linkedin.com/company/giwa-ia" target="_blank" rel="noopener" aria-label="LinkedIn de GIWA" title="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
@@ -29,12 +31,12 @@
     <nav class="pie-col" aria-label="Clientes">
       <p class="pie-tit">Clientes</p>
       <a href="https://soporte.giwa-ia.com/" target="_blank" rel="noopener">Soporte</a>
-      <a href="https://app.giwa-ia.com/">Portal de demos</a>
+      <a href="https://vgagey.github.io/app-giwa/">Portal de demos</a>
     </nav>
     <nav class="pie-col" aria-label="Legal">
       <p class="pie-tit">Legal</p>
       <a href="{{ p }}quienes-somos/politica-privacidad/">Política de integridad de datos</a>
     </nav>
   </div>
-  <p class="pie-copy">© <span class="n">2023</span> GIWA {IA}</p>
+  <p class="pie-copy">© <span class="n">2023–{{ site.time | date: "%Y" }}</span> GIWA {IA}</p>
 </footer>

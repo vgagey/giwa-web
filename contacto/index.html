@@ -19,6 +19,7 @@ descripcion: "Elegí lo que necesitás, contanos tu idea y te pasamos un presupu
     <p class="sec">Presupuesto</p>
     <h1>¿Qué necesitás <em class="az">crear?</em></h1>
     <p class="lead">Elegí lo que necesitás, contanos tu idea y te pasamos un presupuesto.</p>
+    {% if site.whatsapp != "" or site.email != "" %}<p class="cot-dir">¿Preferís hablar directo?{% if site.whatsapp != "" %} <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}{% if site.whatsapp != "" and site.email != "" %} ·{% endif %}{% if site.email != "" %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</p>{% endif %}
   </div>
   <div>
     <form class="cot" id="cotizador" novalidate>
@@ -61,7 +62,7 @@ descripcion: "Elegí lo que necesitás, contanos tu idea y te pasamos un presupu
         </div>
         <div class="fg"><label class="fl" for="c-idea">¿Algo más que quieras contarnos?</label><textarea class="fc" id="c-idea" name="idea" rows="3" maxlength="2000"></textarea></div>
         <div class="trampa" aria-hidden="true"><label for="c-sitio">Sitio</label><input id="c-sitio" name="sitio" tabindex="-1" autocomplete="off"></div>
-        <label class="acepta"><input type="checkbox" name="acepta" required> <span>Acepto que GIWA guarde estos datos para responder mi pedido, según la <a href="../quienes-somos/politica-privacidad/" target="_blank" rel="noopener">política de integridad de datos</a>.</span></label>
+        <label class="acepta"><input type="checkbox" name="acepta" required> <span>Acepto que GIWA guarde estos datos para responder mi pedido, según la <a href="../quienes-somos/politica-privacidad/#formulario" target="_blank" rel="noopener">política de integridad de datos</a>.</span></label>
       </fieldset>
 
       <p class="aviso" id="cot-aviso" role="alert" hidden></p>

@@ -1,0 +1,12 @@
+# Dirección pública del sitio, sin barra final. Cuando el dominio propio apunte acá, cambiarla por https://www.giwa-ia.com
+dominio: "https://vgagey.github.io/giwa-web"
+
+# Canales de contacto. Mientras estén vacíos, no se muestran.
+whatsapp: "5491141758991"   # Sólo números, con código de país: 54911XXXXXXXX
+email: "info@giwa-ia.com"
+
+# Google Analytics 4 (G-XXXXXXXXXX). Vacío: no se carga nada ni se mide.
+analytics: "G-2CSC32Y3EQ"
+
+# Archivos del repo que no se publican.
+exclude: ["README.md"]
