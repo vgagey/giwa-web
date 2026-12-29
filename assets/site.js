@@ -1,6 +1,12 @@
 (function () {
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Medición: clics en WhatsApp y email. Sin Analytics configurado no hace nada.
+  document.addEventListener('click', function (e) {
+    var a = window.gtag && e.target.closest('a[href^="https://wa.me/"], a[href^="mailto:"]');
+    if (a) window.gtag('event', 'contacto_directo', { canal: a.protocol === 'mailto:' ? 'email' : 'whatsapp' });
+  });
+
   // Menú del celular.
   var top = document.querySelector('.top');
   var menu = top.querySelector('.menu-btn');

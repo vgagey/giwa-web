@@ -109,6 +109,9 @@
 
   function servicios() { return elegidos().map(titulo).join(', '); }
 
+  // Medición: pasos vistos y pedidos enviados, nunca los datos de la persona.
+  function medir(evento, datos) { if (window.gtag) window.gtag('event', evento, datos); }
+
   function aviso(t) { $('cot-aviso').textContent = t; $('cot-aviso').hidden = !t; }
 
   function resumen() {
@@ -138,6 +141,7 @@
 
   function ir(paso, enfocar) {
     actual = paso;
+    medir('cotizador_paso', { paso: paso });
     pasos.forEach(function (p) { p.hidden = p.getAttribute('data-paso') !== paso; });
     funciones.forEach(function (fn) { fn.caja.hidden = !corresponde(fn); });
     if (paso === 'datos') resumen();
@@ -178,6 +182,7 @@
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res.ok) { aviso(res.error); return; }
+        medir('generate_lead', { servicios: servicios(), plazo: plazo() });
         f.hidden = true;
         $('cot-ok').hidden = false;
         $('cot-ok').focus();
