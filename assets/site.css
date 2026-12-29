@@ -129,7 +129,7 @@ p{margin:0 0 18px}
 /* Páginas de lectura: política de datos */
 .texto{line-height:1.7}
 .texto > *{max-width:760px}
-.texto h2{margin:48px 0 14px;font-size:22px}
+.texto h2{margin:48px 0 14px;font-size:22px;scroll-margin-top:96px}
 .texto h3{margin:28px 0 10px}
 .texto p{margin:0 0 14px}
 .texto ul{margin:0 0 14px;padding-left:20px}
