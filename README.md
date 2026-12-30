@@ -22,7 +22,7 @@ Queda en http://localhost:4000. Los cambios en `_config.yml` se ven al reiniciar
 | `email` | Email de contacto. Vacío: no se muestra |
 | `analytics` | ID de Google Analytics (`G-…`). Vacío: no se mide nada |
 
-Al pasar al dominio propio, cambiar `dominio` recién cuando ya apunte a este sitio.
+`dominio` tiene que coincidir con el archivo `CNAME`, que le indica a GitHub Pages el dominio propio.
 
 ## Dónde está cada cosa
 

@@ -1,5 +1,5 @@
-# Dirección pública del sitio, sin barra final. Cuando el dominio propio apunte acá, cambiarla por https://www.giwa-ia.com
-dominio: "https://vgagey.github.io/giwa-web"
+# Dirección pública del sitio, sin barra final. Tiene que coincidir con el archivo CNAME.
+dominio: "https://www.giwa-ia.com"
 
 # Canales de contacto. Mientras estén vacíos, no se muestran.
 whatsapp: "5491141758991"   # Sólo números, con código de país: 54911XXXXXXXX
